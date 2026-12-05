@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuthenticatedTrustee, recordAuditLog } from '@/lib/auth';
+import { recordAuditLog, requireActiveTrustee } from '@/lib/auth';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { indexRagDocument } from '@/lib/aiAgent';
 
 export async function POST(req: NextRequest) {
-  const trustee = await getAuthenticatedTrustee();
-  if (!trustee) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
+  const { trustee, errorResponse } = await requireActiveTrustee();
+  if (errorResponse) return errorResponse;
 
   const body = await req.json();
   const sb = getSupabaseAdmin();
@@ -75,8 +73,14 @@ export async function POST(req: NextRequest) {
       caption_kn: body.caption_kn,
       caption_en: body.caption_en,
       location: body.location || 'Bengaluru',
+      author_kn: 'ಶ್ರೀ ಪಾಂಚಜನ್ಯ ತಂಡ',
+      author_en: 'Shree Paanchajanya Team',
       event_date: now.toISOString(),
       featured_until: featuredUntil,
+      impact_count:
+        body.impact_count !== undefined && body.impact_count !== null && body.impact_count !== ''
+          ? Number(body.impact_count)
+          : null,
       is_placeholder: false,
       created_by: trustee.email
     })

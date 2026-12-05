@@ -1,6 +1,6 @@
 import TrustExperience from '@/components/TrustExperience';
 import { getSupabaseAdmin } from '@/lib/supabase';
-import { INITIAL_SITE_DATA } from '@/lib/seedData';
+import { INITIAL_SITE_DATA, syncAutoStats } from '@/lib/seedData';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,12 +27,16 @@ async function loadInitialSiteData() {
     sb.from('diary_entries').select('*').order('entry_date', { ascending: false })
   ]);
 
-  const posts = postsRes.data?.length ? postsRes.data : INITIAL_SITE_DATA.posts;
+  const categories = catsRes.data?.length ? catsRes.data : INITIAL_SITE_DATA.categories;
+  const visibleCatIds = new Set(categories.map((c) => c.id));
+  const rawPosts = postsRes.data?.length ? postsRes.data : INITIAL_SITE_DATA.posts;
+  const posts = rawPosts.filter((p) => visibleCatIds.has(p.category_id));
+  const rawStats = statsRes.data?.length ? statsRes.data : INITIAL_SITE_DATA.stats;
 
   return {
     settings: settingsRes.data || INITIAL_SITE_DATA.settings,
-    stats: statsRes.data?.length ? statsRes.data : INITIAL_SITE_DATA.stats,
-    categories: catsRes.data?.length ? catsRes.data : INITIAL_SITE_DATA.categories,
+    stats: syncAutoStats(rawStats, posts, categories),
+    categories,
     posts,
     featuredPosts: posts.filter((p) => p.featured_until && p.featured_until > nowIso),
     diary: diaryRes.data?.length ? diaryRes.data : INITIAL_SITE_DATA.diary
@@ -40,6 +44,7 @@ async function loadInitialSiteData() {
 }
 
 export default async function HomePage() {
+  const sb = getSupabaseAdmin();
   const initialData = await loadInitialSiteData();
-  return <TrustExperience initialData={initialData} isTrusteeMode={false} />;
+  return <TrustExperience initialData={initialData} isTrusteeMode={false} isDemoMode={!sb} />;
 }

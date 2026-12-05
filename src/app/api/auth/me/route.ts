@@ -6,7 +6,11 @@ export async function GET() {
   if (!trustee) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }
-  return NextResponse.json({ authenticated: true, email: trustee.email });
+  return NextResponse.json({
+    authenticated: true,
+    email: trustee.email,
+    mustChangePassword: trustee.mustChangePassword
+  });
 }
 
 export async function POST() {

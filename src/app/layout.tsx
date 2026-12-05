@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ಶ್ರೀ ಪಾಂಚಜನ್ಯ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್ (ರಿ) | Sri Panchajanya Charitable Trust (R)',
+  title: 'ಶ್ರೀ ಪಾಂಚಜನ್ಯ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್ (ರಿ) | Shree Paanchajanya Charitable Trust (R)',
   description:
     'Bilingual (Kannada & English) charitable trust portal featuring daily community updates, trust diary, and 80G donation support.'
 };

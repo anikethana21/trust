@@ -18,6 +18,7 @@ export interface ImpactStat {
   label_en: string;
   motif: string;
   sort_order: number;
+  is_manual_override?: boolean;
   is_placeholder: boolean;
 }
 
@@ -46,6 +47,7 @@ export interface PostItem {
   author_en: string;
   event_date: string;
   featured_until: string | null;
+  impact_count?: number | null;
   sort_order: number;
   likes_count: number;
   is_placeholder: boolean;
@@ -75,19 +77,19 @@ export const INITIAL_SITE_DATA = {
     hero_desc_kn:
       'ಬಡ ಮಕ್ಕಳಿಗೆ ಶಿಕ್ಷಣ, ಹಸಿದವರಿಗೆ ಅನ್ನದಾನ ಮತ್ತು ಸಮುದಾಯದ ಆರೋಗ್ಯ ಸೇವೆಗಾಗಿ ಶ್ರಮಿಸುತ್ತಿರುವ ನಮ್ಮ ಟ್ರಸ್ಟ್‌ನ ದೈನಂದಿನ ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ಅನುಭವಗಳ ದಿನಚರಿಯನ್ನು ಇಲ್ಲಿ ವೀಕ್ಷಿಸಿ.',
     hero_desc_en:
-      'Follow the daily activities, community outreach, and field diary of Sri Panchajanya Charitable Trust—dedicated to food security, education, and rural healthcare across Karnataka.',
-    trust_address: 'Rajajinagar, Bengaluru, Karnataka',
+      'Follow the daily activities, community outreach, and field diary of Shree Paanchajanya Charitable Trust—dedicated to food security, education, and rural healthcare across Karnataka.',
+    trust_address: 'Gauribidanur, Karnataka - 561208',
     trust_email: 'info@panchajanya.org.in',
-    trust_phone: '+91 98765 43210',
+    trust_phone: '+91 99007 34370',
     upi_id: 'panchajanya@upi',
     is_placeholder: true
   } as SiteSettings,
 
   stats: [
-    { id: 'st-1', value_text: '12,500+', label_kn: 'ಅನ್ನದಾನ ಸೇವೆ', label_en: 'Meals Served', motif: 'crown', sort_order: 1, is_placeholder: true },
-    { id: 'st-2', value_text: '840', label_kn: 'ವಿದ್ಯಾರ್ಥಿ ನೆರವು', label_en: 'Students Supported', motif: 'feather', sort_order: 2, is_placeholder: true },
-    { id: 'st-3', value_text: '3,200+', label_kn: 'ಆರೋಗ್ಯ ತಪಾಸಣೆ', label_en: 'Health Checkups', motif: 'flute', sort_order: 3, is_placeholder: true },
-    { id: 'st-4', value_text: '320', label_kn: 'ಸ್ವಯಂಸೇವಕರು', label_en: 'Active Volunteers', motif: 'crown', sort_order: 4, is_placeholder: true }
+    { id: 'st-1', value_text: '450+', label_kn: 'ಅನ್ನದಾನ ಸೇವೆ', label_en: 'Meals Served', motif: 'crown', sort_order: 1, is_manual_override: false, is_placeholder: true },
+    { id: 'st-2', value_text: '35', label_kn: 'ವಿದ್ಯಾರ್ಥಿ ನೆರವು', label_en: 'Students Supported', motif: 'feather', sort_order: 2, is_manual_override: false, is_placeholder: true },
+    { id: 'st-3', value_text: '120+', label_kn: 'ಆರೋಗ್ಯ ತಪಾಸಣೆ', label_en: 'Health Checkups', motif: 'flute', sort_order: 3, is_manual_override: false, is_placeholder: true },
+    { id: 'st-4', value_text: '605+', label_kn: 'ಒಟ್ಟು ಫಲಾನುಭವಿಗಳು', label_en: 'Total Lives Impacted', motif: 'crown', sort_order: 4, is_manual_override: false, is_placeholder: true }
   ] as ImpactStat[],
 
   categories: [
@@ -108,9 +110,10 @@ export const INITIAL_SITE_DATA = {
       caption_en: 'Served warm meals to over 450 community members during our Sunday Annadana drive.',
       location: 'Rajajinagar',
       author_kn: 'ಶ್ರೀ ಪಾಂಚಜನ್ಯ ತಂಡ',
-      author_en: 'Sri Panchajanya Team',
+      author_en: 'Shree Paanchajanya Team',
       event_date: new Date(now - 2 * 24 * 60 * 60 * 1000).toISOString(),
       featured_until: tenDaysFromNow,
+      impact_count: 450,
       sort_order: 1,
       likes_count: 142,
       is_placeholder: true
@@ -129,6 +132,7 @@ export const INITIAL_SITE_DATA = {
       author_en: 'Annadana Unit',
       event_date: new Date(now - 15 * 24 * 60 * 60 * 1000).toISOString(),
       featured_until: null,
+      impact_count: 0,
       sort_order: 2,
       likes_count: 118,
       is_placeholder: true
@@ -147,6 +151,7 @@ export const INITIAL_SITE_DATA = {
       author_en: 'Education Wing',
       event_date: new Date(now - 4 * 24 * 60 * 60 * 1000).toISOString(),
       featured_until: tenDaysFromNow,
+      impact_count: 35,
       sort_order: 1,
       likes_count: 98,
       is_placeholder: true
@@ -165,6 +170,7 @@ export const INITIAL_SITE_DATA = {
       author_en: 'Medical Team',
       event_date: new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString(),
       featured_until: tenDaysFromNow,
+      impact_count: 120,
       sort_order: 1,
       likes_count: 203,
       is_placeholder: true
@@ -198,3 +204,74 @@ export const INITIAL_SITE_DATA = {
     }
   ] as DiaryItem[]
 };
+
+export function extractPostImpactCount(
+  post: Pick<PostItem, 'title_en' | 'caption_en' | 'impact_count'>
+): number {
+  if (typeof post.impact_count === 'number' && Number.isFinite(post.impact_count) && post.impact_count >= 0) {
+    return post.impact_count;
+  }
+  const combined = `${post.title_en || ''} ${post.caption_en || ''}`;
+  const unitMatch = combined.match(
+    /(\d[\d,]*)\s*\+?\s*(?:meals?|students?|rural students?|kids|children|seniors?|patients?|people|families|kits?|checkups?|beneficiaries|members)/i
+  );
+  if (unitMatch) {
+    const num = Number(unitMatch[1].replace(/,/g, ''));
+    if (Number.isFinite(num) && num < 1000000) return num;
+  }
+  const tokens = combined.match(/\b\d[\d,]*\b/g) || [];
+  for (const tok of tokens) {
+    const num = Number(tok.replace(/,/g, ''));
+    if (Number.isFinite(num) && num > 0 && num < 1000000 && !(num >= 2020 && num <= 2035)) {
+      return num;
+    }
+  }
+  return 0;
+}
+
+export function computeSyncedStatValue(
+  stat: Pick<ImpactStat, 'id' | 'label_en' | 'sort_order'>,
+  posts: Pick<PostItem, 'category_id' | 'title_en' | 'caption_en' | 'impact_count'>[],
+  categories: Pick<CategoryItem, 'id' | 'slug' | 'name_en'>[]
+): string {
+  const lbl = (stat.label_en || '').toLowerCase();
+  const sumCategoryImpact = (slugHint: string, nameHint: string) => {
+    const matchedIds = new Set(
+      categories
+        .filter((c) => c.slug.includes(slugHint) || c.name_en.toLowerCase().includes(nameHint))
+        .map((c) => c.id)
+    );
+    return posts
+      .filter((p) => matchedIds.has(p.category_id))
+      .reduce((sum, p) => sum + extractPostImpactCount(p), 0);
+  };
+
+  if (stat.id === 'st-1' || lbl.includes('meal') || lbl.includes('food') || lbl.includes('annadana')) {
+    const total = sumCategoryImpact('annadana', 'food');
+    return `${total.toLocaleString('en-US')}+`;
+  }
+  if (stat.id === 'st-2' || lbl.includes('student') || lbl.includes('edu') || lbl.includes('school')) {
+    const total = sumCategoryImpact('education', 'edu');
+    return `${total.toLocaleString('en-US')}`;
+  }
+  if (stat.id === 'st-3' || lbl.includes('health') || lbl.includes('checkup') || lbl.includes('eye')) {
+    const total = sumCategoryImpact('healthcare', 'health');
+    return `${total.toLocaleString('en-US')}+`;
+  }
+  const grandTotal = posts.reduce((sum, p) => sum + extractPostImpactCount(p), 0);
+  return `${grandTotal.toLocaleString('en-US')}+`;
+}
+
+export function syncAutoStats(
+  stats: ImpactStat[],
+  posts: PostItem[],
+  categories: CategoryItem[]
+): ImpactStat[] {
+  return stats.map((st) => {
+    if (st.is_manual_override) return st;
+    return {
+      ...st,
+      value_text: computeSyncedStatValue(st, posts, categories)
+    };
+  });
+}
