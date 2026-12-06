@@ -2,9 +2,18 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://shreepaanchajanya.org'),
   title: 'ಶ್ರೀ ಪಾಂಚಜನ್ಯ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್ (ರಿ) | Shree Paanchajanya Charitable Trust (R)',
   description:
-    'Bilingual (Kannada & English) charitable trust portal featuring daily community updates, trust diary, and 80G donation support.'
+    'Bilingual (Kannada & English) charitable trust portal featuring daily community updates, trust diary, and community seva initiatives.',
+  openGraph: {
+    title: 'ಶ್ರೀ ಪಾಂಚಜನ್ಯ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್ (ರಿ) | Shree Paanchajanya Charitable Trust (R)',
+    description:
+      'Community service, food drives (Annadana), education support, and healthcare camps in Gauribidanur & across Karnataka.',
+    url: 'https://shreepaanchajanya.org',
+    siteName: 'Shree Paanchajanya Charitable Trust (R)',
+    images: [{ url: '/images/logo.png', width: 512, height: 512, alt: 'Shree Paanchajanya Charitable Trust Logo' }]
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
