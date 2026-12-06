@@ -43,13 +43,30 @@ export async function GET(req: NextRequest) {
     sb.from('diary_entries').select('*').order('entry_date', { ascending: false })
   ]);
 
+  const isInitializedDb = Boolean(settingsRes.data);
   const settings = settingsRes.data || INITIAL_SITE_DATA.settings;
-  const rawStats = statsRes.data?.length ? statsRes.data : INITIAL_SITE_DATA.stats;
-  const categories = catsRes.data?.length ? catsRes.data : INITIAL_SITE_DATA.categories;
+  const rawStats = isInitializedDb
+    ? statsRes.data || []
+    : statsRes.data?.length
+    ? statsRes.data
+    : INITIAL_SITE_DATA.stats;
+  const categories = isInitializedDb
+    ? catsRes.data || []
+    : catsRes.data?.length
+    ? catsRes.data
+    : INITIAL_SITE_DATA.categories;
   const visibleCatIds = new Set(categories.map((c) => c.id));
-  const rawPosts = postsRes.data?.length ? postsRes.data : INITIAL_SITE_DATA.posts;
+  const rawPosts = isInitializedDb
+    ? postsRes.data || []
+    : postsRes.data?.length
+    ? postsRes.data
+    : INITIAL_SITE_DATA.posts;
   const posts = includeHidden ? rawPosts : rawPosts.filter((p) => visibleCatIds.has(p.category_id));
-  const diary = diaryRes.data?.length ? diaryRes.data : INITIAL_SITE_DATA.diary;
+  const diary = isInitializedDb
+    ? diaryRes.data || []
+    : diaryRes.data?.length
+    ? diaryRes.data
+    : INITIAL_SITE_DATA.diary;
   const stats = syncAutoStats(rawStats, posts, categories);
 
   // 10-day auto-archive rule: only show in top swipe marquee while featured_until > NOW()

@@ -1027,12 +1027,16 @@ body {
 }
 
 .btn-expand:disabled,
-.btn-card-edit:disabled {
+.btn-card-edit:disabled,
+.btn-danger-soft:disabled,
+.btn-spotlight:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 .btn-danger-soft {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 5px;

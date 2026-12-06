@@ -3,6 +3,7 @@ import { recordAuditLog, requireActiveTrustee } from '@/lib/auth';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { indexRagDocument } from '@/lib/aiAgent';
 import { computeSyncedStatValue } from '@/lib/seedData';
+import { removeStorageMediaByUrl, syncDatabaseImpactStats } from '@/lib/supabaseSync';
 
 export async function GET() {
   const { trustee, errorResponse } = await requireActiveTrustee();
@@ -220,6 +221,7 @@ export async function POST(req: NextRequest) {
         `${after.title_en} | ${after.title_kn}\n${after.caption_en}\n${after.caption_kn}\nLocation: ${after.location}`
       );
     }
+    await syncDatabaseImpactStats(sb);
 
     return NextResponse.json({ ok: true, data: after });
   }
@@ -292,9 +294,22 @@ export async function POST(req: NextRequest) {
   }
 
   if (body.action === 'delete_category') {
-    const { data: before } = await sb.from('categories').select('*').eq('id', body.id).maybeSingle();
+    const [{ data: before }, { data: catPosts }] = await Promise.all([
+      sb.from('categories').select('*').eq('id', body.id).maybeSingle(),
+      sb.from('posts').select('id, media_url').eq('category_id', body.id)
+    ]);
     const { error } = await sb.from('categories').delete().eq('id', body.id);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+    if (catPosts?.length) {
+      await Promise.all(
+        catPosts.flatMap((p) => [
+          sb.from('rag_documents').delete().match({ source_type: 'post', source_id: p.id }),
+          removeStorageMediaByUrl(sb, p.media_url)
+        ])
+      );
+    }
+    await syncDatabaseImpactStats(sb);
 
     await recordAuditLog({
       actorEmail: trustee.email,
@@ -362,6 +377,7 @@ export async function POST(req: NextRequest) {
       created.id,
       `${created.title_en} | ${created.title_kn}\n${created.caption_en}\n${created.caption_kn}\nLocation: ${created.location}`
     );
+    await syncDatabaseImpactStats(sb);
 
     return NextResponse.json({ ok: true, data: created });
   }
@@ -422,7 +438,12 @@ export async function POST(req: NextRequest) {
     const { data: before } = await sb.from('posts').select('*').eq('id', body.id).maybeSingle();
     const { error } = await sb.from('posts').delete().eq('id', body.id);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    await sb.from('rag_documents').delete().match({ source_type: 'post', source_id: body.id });
+
+    await Promise.all([
+      sb.from('rag_documents').delete().match({ source_type: 'post', source_id: body.id }),
+      removeStorageMediaByUrl(sb, before?.media_url),
+      syncDatabaseImpactStats(sb)
+    ]);
 
     await recordAuditLog({
       actorEmail: trustee.email,
@@ -430,6 +451,24 @@ export async function POST(req: NextRequest) {
       entityType: 'posts',
       entityId: body.id,
       summary: `Deleted activity post "${before?.title_en || body.id}"`,
+      beforeData: before
+    });
+    return NextResponse.json({ ok: true });
+  }
+
+  if (body.action === 'delete_diary') {
+    const { data: before } = await sb.from('diary_entries').select('*').eq('id', body.id).maybeSingle();
+    const { error } = await sb.from('diary_entries').delete().eq('id', body.id);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+    await sb.from('rag_documents').delete().match({ source_type: 'diary', source_id: body.id });
+
+    await recordAuditLog({
+      actorEmail: trustee.email,
+      action: 'DELETE_DIARY',
+      entityType: 'diary_entries',
+      entityId: body.id,
+      summary: `Deleted diary entry "${before?.title_en || body.id}"`,
       beforeData: before
     });
     return NextResponse.json({ ok: true });

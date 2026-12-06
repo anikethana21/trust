@@ -43,9 +43,22 @@ export default async function TrusteePage() {
     sb.from('diary_entries').select('*').order('entry_date', { ascending: false })
   ]);
 
-  const posts = postsRes.data?.length ? postsRes.data : INITIAL_SITE_DATA.posts;
-  const categories = catsRes.data?.length ? catsRes.data : INITIAL_SITE_DATA.categories;
-  const rawStats = statsRes.data?.length ? statsRes.data : INITIAL_SITE_DATA.stats;
+  const isInitializedDb = Boolean(settingsRes.data);
+  const posts = isInitializedDb
+    ? postsRes.data || []
+    : postsRes.data?.length
+    ? postsRes.data
+    : INITIAL_SITE_DATA.posts;
+  const categories = isInitializedDb
+    ? catsRes.data || []
+    : catsRes.data?.length
+    ? catsRes.data
+    : INITIAL_SITE_DATA.categories;
+  const rawStats = isInitializedDb
+    ? statsRes.data || []
+    : statsRes.data?.length
+    ? statsRes.data
+    : INITIAL_SITE_DATA.stats;
 
   const initialData = {
     settings: settingsRes.data || INITIAL_SITE_DATA.settings,
@@ -53,7 +66,11 @@ export default async function TrusteePage() {
     categories,
     posts,
     featuredPosts: posts.filter((p) => p.featured_until && p.featured_until > nowIso),
-    diary: diaryRes.data?.length ? diaryRes.data : INITIAL_SITE_DATA.diary
+    diary: isInitializedDb
+      ? diaryRes.data || []
+      : diaryRes.data?.length
+      ? diaryRes.data
+      : INITIAL_SITE_DATA.diary
   };
 
   return (

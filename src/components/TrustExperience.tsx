@@ -157,6 +157,8 @@ export default function TrustExperience({
   const [catError, setCatError] = useState('');
   const [confirmDeleteCatId, setConfirmDeleteCatId] = useState<string | null>(null);
   const [confirmDeletePostId, setConfirmDeletePostId] = useState<string | null>(null);
+  const [confirmDeleteDiaryId, setConfirmDeleteDiaryId] = useState<string | null>(null);
+  const [actionBusyKey, setActionBusyKey] = useState<string | null>(null);
 
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [quickAddCatId, setQuickAddCatId] = useState('');
@@ -316,6 +318,10 @@ export default function TrustExperience({
       if (intervalId) window.clearInterval(intervalId);
     };
   }, [isDemoMode]);
+
+  useEffect(() => {
+    setData(initialData);
+  }, [initialData]);
 
   function applyNextData(next: SitePayload) {
     const syncedNext: SitePayload = {
@@ -554,6 +560,27 @@ export default function TrustExperience({
     }
   }
 
+  async function parseManageResponse(res: Response, fallbackMsg: string): Promise<{ ok: boolean; json: any }> {
+    let json: any = {};
+    try {
+      json = await res.json();
+    } catch {
+      json = {};
+    }
+    if (!res.ok) {
+      if (res.status === 401) {
+        const authMsg = 'Session expired. Please log in again as a trustee to save or delete changes.';
+        setSyncNotice(authMsg);
+        setLoginError(authMsg);
+        setShowLogin(true);
+      } else {
+        setSyncNotice(json.error || fallbackMsg);
+      }
+      return { ok: false, json };
+    }
+    return { ok: true, json };
+  }
+
   async function handleTrusteeLogin(e: React.FormEvent) {
     e.preventDefault();
     setLoginError('');
@@ -765,13 +792,17 @@ export default function TrustExperience({
   }
 
   async function handleReorderCategory(id: string, direction: 'up' | 'down') {
-    const res = await fetch('/api/admin/manage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'reorder_category', id, direction })
-    });
-    const json = await res.json();
-    if (json.mode === 'demo' || isDemoMode) {
+    const busyKey = `reorder-cat-${id}`;
+    setActionBusyKey(busyKey);
+    try {
+      const res = await fetch('/api/admin/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'reorder_category', id, direction })
+      });
+      const { ok, json } = await parseManageResponse(res, 'Could not reorder activity group.');
+      if (!ok) return;
+
       const cats = [...data.categories];
       const idx = cats.findIndex((c) => c.id === id);
       const swapIdx = direction === 'up' ? idx - 1 : idx + 1;
@@ -782,8 +813,13 @@ export default function TrustExperience({
           categories: cats.map((c, orderIdx) => ({ ...c, sort_order: orderIdx + 1 }))
         });
       }
-    } else {
-      await refreshSiteData();
+      if (!isDemoMode && json.mode !== 'demo') {
+        await refreshSiteData();
+      }
+    } catch {
+      setSyncNotice('Network error while reordering activity group.');
+    } finally {
+      setActionBusyKey(null);
     }
   }
 
@@ -1125,44 +1161,61 @@ export default function TrustExperience({
   async function handleResyncStat(statId: string) {
     const target = data.stats.find((s) => s.id === statId);
     if (!target) return;
-    const syncedVal = computeSyncedStatValue(target, data.posts, data.categories);
-    const res = await fetch('/api/admin/manage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'resync_stat', id: statId })
-    });
-    const json = await res.json();
-    applyNextData({
-      ...data,
-      stats: data.stats.map((s) =>
-        s.id === statId ? { ...s, value_text: syncedVal, is_manual_override: false } : s
-      )
-    });
-    if (!isDemoMode && json.mode !== 'demo') {
-      await refreshSiteData();
+    const busyKey = `resync-stat-${statId}`;
+    setActionBusyKey(busyKey);
+    try {
+      const syncedVal = computeSyncedStatValue(target, data.posts, data.categories);
+      const res = await fetch('/api/admin/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'resync_stat', id: statId })
+      });
+      const { ok, json } = await parseManageResponse(res, 'Could not re-sync impact stat.');
+      if (!ok) return;
+      applyNextData({
+        ...data,
+        stats: data.stats.map((s) =>
+          s.id === statId ? { ...s, value_text: syncedVal, is_manual_override: false } : s
+        )
+      });
+      if (!isDemoMode && json.mode !== 'demo') {
+        await refreshSiteData();
+      }
+      setSyncNotice(`Re-enabled dynamic sync for "${target.label_en}" (${syncedVal}).`);
+    } catch {
+      setSyncNotice('Network error while re-syncing impact stat.');
+    } finally {
+      setActionBusyKey(null);
     }
-    setSyncNotice(`Re-enabled dynamic sync for "${target.label_en}" (${syncedVal}).`);
   }
 
   async function handleSyncAllEligible() {
-    const overrideCount = data.stats.filter((s) => s.is_manual_override).length;
-    const syncedCount = data.stats.length - overrideCount;
-    const res = await fetch('/api/admin/manage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'sync_all_stats' })
-    });
-    const json = await res.json();
-    applyNextData({
-      ...data,
-      stats: syncAutoStats(data.stats, data.posts, data.categories)
-    });
-    if (!isDemoMode && json.mode !== 'demo') {
-      await refreshSiteData();
+    setActionBusyKey('sync-all-stats');
+    try {
+      const overrideCount = data.stats.filter((s) => s.is_manual_override).length;
+      const syncedCount = data.stats.length - overrideCount;
+      const res = await fetch('/api/admin/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'sync_all_stats' })
+      });
+      const { ok, json } = await parseManageResponse(res, 'Could not sync live impact stats.');
+      if (!ok) return;
+      applyNextData({
+        ...data,
+        stats: syncAutoStats(data.stats, data.posts, data.categories)
+      });
+      if (!isDemoMode && json.mode !== 'demo') {
+        await refreshSiteData();
+      }
+      setSyncNotice(
+        `Synced ${syncedCount} live card(s). Skipped ${overrideCount} manual override(s) (not synced).`
+      );
+    } catch {
+      setSyncNotice('Network error while syncing impact stats.');
+    } finally {
+      setActionBusyKey(null);
     }
-    setSyncNotice(
-      `Synced ${syncedCount} live card(s). Skipped ${overrideCount} manual override(s) (not synced).`
-    );
   }
 
   async function saveInlineEdit(e: React.FormEvent) {
@@ -1419,39 +1472,44 @@ export default function TrustExperience({
   }
 
   async function handleToggleCategoryVisibility(cat: CategoryItem) {
-    const nextVisible = !(cat.is_visible !== false);
-    const res = await fetch('/api/admin/manage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'toggle_category_visibility', id: cat.id, is_visible: nextVisible })
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setSyncNotice(json.error || 'Could not update group visibility.');
-      return;
-    }
-    if (json.mode === 'demo' || isDemoMode) {
+    const busyKey = `vis-cat-${cat.id}`;
+    setActionBusyKey(busyKey);
+    try {
+      const nextVisible = !(cat.is_visible !== false);
+      const res = await fetch('/api/admin/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'toggle_category_visibility', id: cat.id, is_visible: nextVisible })
+      });
+      const { ok, json } = await parseManageResponse(res, 'Could not update group visibility.');
+      if (!ok) return;
       applyNextData({
         ...data,
         categories: data.categories.map((c) => (c.id === cat.id ? { ...c, is_visible: nextVisible } : c))
       });
-    } else {
-      await refreshSiteData();
+      if (!isDemoMode && json.mode !== 'demo') {
+        await refreshSiteData();
+      }
+      setSyncNotice(`"${cat.name_en}" is now ${nextVisible ? 'visible publicly' : 'hidden from public view'}.`);
+    } catch {
+      setSyncNotice('Network error while updating group visibility.');
+    } finally {
+      setActionBusyKey(null);
     }
   }
 
   async function handleDeleteCategory(id: string) {
-    const res = await fetch('/api/admin/manage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'delete_category', id })
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setSyncNotice(json.error || 'Could not remove activity group.');
-      return;
-    }
-    if (json.mode === 'demo' || isDemoMode) {
+    const target = data.categories.find((c) => c.id === id);
+    const busyKey = `delete-cat-${id}`;
+    setActionBusyKey(busyKey);
+    try {
+      const res = await fetch('/api/admin/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete_category', id })
+      });
+      const { ok, json } = await parseManageResponse(res, 'Could not remove activity group.');
+      if (!ok) return;
       const nowIso = new Date().toISOString();
       const nextPosts = data.posts.filter((p) => p.category_id !== id);
       applyNextData({
@@ -1460,10 +1518,16 @@ export default function TrustExperience({
         posts: nextPosts,
         featuredPosts: nextPosts.filter((p) => p.featured_until && p.featured_until > nowIso)
       });
-    } else {
-      await refreshSiteData();
+      if (!isDemoMode && json.mode !== 'demo') {
+        await refreshSiteData();
+      }
+      setConfirmDeleteCatId(null);
+      setSyncNotice(`Deleted activity group "${target?.name_en || id}" and synchronized stats.`);
+    } catch {
+      setSyncNotice('Network error while removing activity group.');
+    } finally {
+      setActionBusyKey(null);
     }
-    setConfirmDeleteCatId(null);
   }
 
   function openQuickAddForCategory(catId: string) {
@@ -1627,43 +1691,56 @@ export default function TrustExperience({
   }
 
   async function handleReorderPost(post: PostItem, direction: 'prev' | 'next') {
-    const res = await fetch('/api/admin/manage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        action: 'reorder_post',
-        id: post.id,
-        category_id: post.category_id,
-        direction
-      })
-    });
-    const json = await res.json();
-    if (json.mode === 'demo' || isDemoMode) {
+    const busyKey = `reorder-post-${post.id}`;
+    setActionBusyKey(busyKey);
+    try {
+      const res = await fetch('/api/admin/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'reorder_post',
+          id: post.id,
+          category_id: post.category_id,
+          direction
+        })
+      });
+      const { ok, json } = await parseManageResponse(res, 'Could not reorder activity.');
+      if (!ok) return;
+
       const catPosts = data.posts.filter((p) => p.category_id === post.category_id);
       const idx = catPosts.findIndex((p) => p.id === post.id);
       const swapIdx = direction === 'prev' ? idx - 1 : idx + 1;
-      if (idx < 0 || swapIdx < 0 || swapIdx >= catPosts.length) return;
-      [catPosts[idx], catPosts[swapIdx]] = [catPosts[swapIdx], catPosts[idx]];
-      const otherPosts = data.posts.filter((p) => p.category_id !== post.category_id);
-      const reorderedCatPosts = catPosts.map((p, i) => ({ ...p, sort_order: i + 1 }));
-      const nextPosts = [...reorderedCatPosts, ...otherPosts];
-      applyNextData({ ...data, posts: nextPosts });
-    } else {
-      await refreshSiteData();
+      if (idx >= 0 && swapIdx >= 0 && swapIdx < catPosts.length) {
+        [catPosts[idx], catPosts[swapIdx]] = [catPosts[swapIdx], catPosts[idx]];
+        const otherPosts = data.posts.filter((p) => p.category_id !== post.category_id);
+        const reorderedCatPosts = catPosts.map((p, i) => ({ ...p, sort_order: i + 1 }));
+        applyNextData({ ...data, posts: [...reorderedCatPosts, ...otherPosts] });
+      }
+      if (!isDemoMode && json.mode !== 'demo') {
+        await refreshSiteData();
+      }
+    } catch {
+      setSyncNotice('Network error while reordering activity.');
+    } finally {
+      setActionBusyKey(null);
     }
   }
 
   async function handleTogglePostSpotlight(post: PostItem) {
-    const nowIso = new Date().toISOString();
-    const currentlyPinned = Boolean(post.featured_until && post.featured_until > nowIso);
-    const nextFeatured = !currentlyPinned;
-    const res = await fetch('/api/admin/manage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'toggle_post_spotlight', id: post.id, featured: nextFeatured })
-    });
-    const json = await res.json();
-    if (json.mode === 'demo' || isDemoMode) {
+    const busyKey = `pin-post-${post.id}`;
+    setActionBusyKey(busyKey);
+    try {
+      const nowIso = new Date().toISOString();
+      const currentlyPinned = Boolean(post.featured_until && post.featured_until > nowIso);
+      const nextFeatured = !currentlyPinned;
+      const res = await fetch('/api/admin/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'toggle_post_spotlight', id: post.id, featured: nextFeatured })
+      });
+      const { ok, json } = await parseManageResponse(res, 'Could not update spotlight pin.');
+      if (!ok) return;
+
       const nextUntil = nextFeatured ? new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString() : null;
       const nextPosts = data.posts.map((p) => (p.id === post.id ? { ...p, featured_until: nextUntil } : p));
       applyNextData({
@@ -1671,19 +1748,32 @@ export default function TrustExperience({
         posts: nextPosts,
         featuredPosts: nextPosts.filter((p) => p.featured_until && p.featured_until > nowIso)
       });
-    } else {
-      await refreshSiteData();
+      if (!isDemoMode && json.mode !== 'demo') {
+        await refreshSiteData();
+      }
+      setSyncNotice(
+        nextFeatured ? 'Pinned to top featured spotlight.' : 'Removed from top featured spotlight.'
+      );
+    } catch {
+      setSyncNotice('Network error while updating spotlight pin.');
+    } finally {
+      setActionBusyKey(null);
     }
   }
 
   async function handleDeletePost(id: string) {
-    const res = await fetch('/api/admin/manage', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'delete_post', id })
-    });
-    const json = await res.json();
-    if (json.mode === 'demo' || isDemoMode) {
+    const target = data.posts.find((p) => p.id === id);
+    const busyKey = `delete-post-${id}`;
+    setActionBusyKey(busyKey);
+    try {
+      const res = await fetch('/api/admin/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete_post', id })
+      });
+      const { ok, json } = await parseManageResponse(res, 'Could not delete activity post.');
+      if (!ok) return;
+
       const nowIso = new Date().toISOString();
       const nextPosts = data.posts.filter((p) => p.id !== id);
       applyNextData({
@@ -1691,10 +1781,54 @@ export default function TrustExperience({
         posts: nextPosts,
         featuredPosts: nextPosts.filter((p) => p.featured_until && p.featured_until > nowIso)
       });
-    } else {
-      await refreshSiteData();
+      if (editingTarget?.kind === 'post' && editingTarget.id === id) {
+        setEditingTarget(null);
+      }
+      if (!isDemoMode && json.mode !== 'demo') {
+        await refreshSiteData();
+      }
+      setConfirmDeletePostId(null);
+      setSyncNotice(`Deleted "${target?.title_en || 'activity'}" and synchronized live stats.`);
+    } catch {
+      setSyncNotice('Network error while deleting activity post.');
+    } finally {
+      setActionBusyKey(null);
     }
-    setConfirmDeletePostId(null);
+  }
+
+  async function handleDeleteDiary(id: string) {
+    const target = data.diary.find((d) => d.id === id);
+    const busyKey = `delete-diary-${id}`;
+    setActionBusyKey(busyKey);
+    try {
+      const res = await fetch('/api/admin/manage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete_diary', id })
+      });
+      const { ok, json } = await parseManageResponse(res, 'Could not delete diary entry.');
+      if (!ok) return;
+
+      applyNextData({
+        ...data,
+        diary: data.diary.filter((d) => d.id !== id)
+      });
+      if (editingTarget?.kind === 'diary' && editingTarget.id === id) {
+        setEditingTarget(null);
+      }
+      if (activeDiary?.id === id) {
+        setActiveDiary(null);
+      }
+      if (!isDemoMode && json.mode !== 'demo') {
+        await refreshSiteData();
+      }
+      setConfirmDeleteDiaryId(null);
+      setSyncNotice(`Deleted diary entry "${target?.title_en || 'entry'}" and synchronized updates.`);
+    } catch {
+      setSyncNotice('Network error while deleting diary entry.');
+    } finally {
+      setActionBusyKey(null);
+    }
   }
 
   function syncCatFluteThumb(catId: string) {
@@ -2653,12 +2787,31 @@ export default function TrustExperience({
                     : 'All initial placeholder items have been replaced with real trust data.'}
                 </div>
                 {syncNotice && (
-                  <div style={{ fontSize: 14, color: 'var(--gold-200)', marginTop: 4 }}>{syncNotice}</div>
+                  <div
+                    role="status"
+                    style={{
+                      fontSize: 14,
+                      fontWeight: 600,
+                      color: '#fff6d8',
+                      background: 'rgba(223, 180, 72, 0.16)',
+                      border: '1px solid rgba(223, 180, 72, 0.4)',
+                      borderRadius: 8,
+                      padding: '6px 10px',
+                      marginTop: 8
+                    }}
+                  >
+                    {syncNotice}
+                  </div>
                 )}
               </div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                <button type="button" className="btn-expand" onClick={handleSyncAllEligible}>
-                  Sync All Eligible
+                <button
+                  type="button"
+                  className="btn-expand"
+                  disabled={actionBusyKey === 'sync-all-stats'}
+                  onClick={handleSyncAllEligible}
+                >
+                  {actionBusyKey === 'sync-all-stats' ? 'Syncing...' : 'Sync All Eligible'}
                 </button>
                 {isDemoMode && placeholderItems.length < 14 && (
                   <button type="button" className="btn-expand" onClick={resetDemoData}>
@@ -3242,13 +3395,15 @@ export default function TrustExperience({
                                     <button
                                       type="button"
                                       className="btn-danger-soft"
+                                      disabled={actionBusyKey === `delete-cat-${cat.id}`}
                                       onClick={() => handleDeleteCategory(cat.id)}
                                     >
-                                      Confirm Delete
+                                      {actionBusyKey === `delete-cat-${cat.id}` ? 'Deleting...' : 'Confirm Delete'}
                                     </button>
                                     <button
                                       type="button"
                                       className="btn-expand"
+                                      disabled={actionBusyKey === `delete-cat-${cat.id}`}
                                       onClick={() => setConfirmDeleteCatId(null)}
                                     >
                                       Cancel
@@ -3446,13 +3601,15 @@ export default function TrustExperience({
                                               <button
                                                 type="button"
                                                 className="btn-danger-soft btn-danger-soft--light"
+                                                disabled={actionBusyKey === `delete-post-${post.id}`}
                                                 onClick={() => handleDeletePost(post.id)}
                                               >
-                                                Confirm
+                                                {actionBusyKey === `delete-post-${post.id}` ? 'Deleting...' : 'Confirm'}
                                               </button>
                                               <button
                                                 type="button"
                                                 className="btn-card-edit"
+                                                disabled={actionBusyKey === `delete-post-${post.id}`}
                                                 onClick={() => setConfirmDeletePostId(null)}
                                               >
                                                 No
@@ -3749,14 +3906,44 @@ export default function TrustExperience({
                         {entry.entry_date}
                       </span>
                       {isTrusteeMode && (
-                        <button
-                          type="button"
-                          className="btn-card-edit"
-                          onClick={() => (isEditingDiary ? setEditingTarget(null) : startEditing('diary', entry.id))}
-                        >
-                          {renderEditIcon()}
-                          <span>{isEditingDiary ? 'Close' : 'Edit'}</span>
-                        </button>
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                          <button
+                            type="button"
+                            className="btn-card-edit"
+                            onClick={() => (isEditingDiary ? setEditingTarget(null) : startEditing('diary', entry.id))}
+                          >
+                            {renderEditIcon()}
+                            <span>{isEditingDiary ? 'Close' : 'Edit'}</span>
+                          </button>
+                          {confirmDeleteDiaryId === entry.id ? (
+                            <>
+                              <button
+                                type="button"
+                                className="btn-danger-soft btn-danger-soft--light"
+                                disabled={actionBusyKey === `delete-diary-${entry.id}`}
+                                onClick={() => handleDeleteDiary(entry.id)}
+                              >
+                                {actionBusyKey === `delete-diary-${entry.id}` ? 'Deleting...' : 'Confirm'}
+                              </button>
+                              <button
+                                type="button"
+                                className="btn-card-edit"
+                                disabled={actionBusyKey === `delete-diary-${entry.id}`}
+                                onClick={() => setConfirmDeleteDiaryId(null)}
+                              >
+                                No
+                              </button>
+                            </>
+                          ) : (
+                            <button
+                              type="button"
+                              className="btn-danger-soft btn-danger-soft--light"
+                              onClick={() => setConfirmDeleteDiaryId(entry.id)}
+                            >
+                              Delete
+                            </button>
+                          )}
+                        </div>
                       )}
                     </div>
                     <h3 style={{ fontSize: 19, color: 'var(--green-950)' }}>

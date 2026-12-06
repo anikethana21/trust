@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { recordAuditLog, requireActiveTrustee } from '@/lib/auth';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { indexRagDocument } from '@/lib/aiAgent';
+import { syncDatabaseImpactStats } from '@/lib/supabaseSync';
 
 export async function POST(req: NextRequest) {
   const { trustee, errorResponse } = await requireActiveTrustee();
@@ -100,12 +101,15 @@ export async function POST(req: NextRequest) {
     afterData: newPost
   });
 
-  // Auto-index into RAG vector store
-  await indexRagDocument(
-    'post',
-    newPost.id,
-    `${newPost.title_en} | ${newPost.title_kn}\n${newPost.caption_en}\n${newPost.caption_kn}\nLocation: ${newPost.location}`
-  );
+  // Auto-index into RAG vector store & re-sync live stats
+  await Promise.all([
+    indexRagDocument(
+      'post',
+      newPost.id,
+      `${newPost.title_en} | ${newPost.title_kn}\n${newPost.caption_en}\n${newPost.caption_kn}\nLocation: ${newPost.location}`
+    ),
+    syncDatabaseImpactStats(sb)
+  ]);
 
   // Optionally publish Diary entry
   if (body.should_create_diary) {
