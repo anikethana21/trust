@@ -2,7 +2,7 @@ import type { SupabaseClient, User } from '@supabase/supabase-js';
 import crypto from 'crypto';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
-import { getSupabaseAdmin } from './supabase';
+import { createSupabaseAuthClient, getSupabaseAdmin } from './supabase';
 
 export const TRUSTEE_COOKIE_NAME = 'panchajanya_trustee_session';
 
@@ -159,13 +159,16 @@ export async function verifyAndResolveTrusteeUser(
   normalizedId: string,
   password: string
 ): Promise<User | null> {
+  // Always sign in using a throwaway auth client so `adminClient` never adopts the user's `authenticated` JWT.
+  const authClient = createSupabaseAuthClient() || sb;
+
   if (normalizedId.includes('@')) {
-    const { data, error } = await sb.auth.signInWithPassword({ email: normalizedId, password });
+    const { data, error } = await authClient.auth.signInWithPassword({ email: normalizedId, password });
     return !error && data?.user ? data.user : null;
   }
 
   // 1. Try native Supabase Phone Auth sign-in
-  const phoneRes = await sb.auth.signInWithPassword({ phone: normalizedId, password });
+  const phoneRes = await authClient.auth.signInWithPassword({ phone: normalizedId, password });
   if (!phoneRes.error && phoneRes.data?.user) {
     return phoneRes.data.user;
   }
@@ -192,7 +195,7 @@ export async function verifyAndResolveTrusteeUser(
   }
 
   if (!mappedEmail) return null;
-  const emailRes = await sb.auth.signInWithPassword({ email: mappedEmail, password });
+  const emailRes = await authClient.auth.signInWithPassword({ email: mappedEmail, password });
   return !emailRes.error && emailRes.data?.user ? emailRes.data.user : null;
 }
 
