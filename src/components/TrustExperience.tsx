@@ -2061,7 +2061,7 @@ export default function TrustExperience({
   const renderInputLangBar = (onTranslate?: () => void, busy?: boolean) => (
     <div className="input-lang-bar">
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 16.5, fontWeight: 700, color: 'var(--gold-200)' }}>
+        <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--gold-200)' }}>
           Type in:
         </span>
         <div className="input-lang-switch" role="group" aria-label="Form input language">
@@ -2093,7 +2093,7 @@ export default function TrustExperience({
           type="button"
           disabled={busy}
           className="btn-secondary"
-          style={{ padding: '5px 10px', fontSize: 16.5 }}
+          style={{ padding: '5px 10px', fontSize: 13.5 }}
           onClick={onTranslate}
         >
           {busy ? (
@@ -2116,15 +2116,15 @@ export default function TrustExperience({
   const renderInlineEditActions = (saveLabel: string) => (
     <>
       {editAssistNote && (
-        <div style={{ color: 'var(--gold-200)', fontSize: 16.5, lineHeight: 1.4 }}>{editAssistNote}</div>
+        <div style={{ color: 'var(--gold-200)', fontSize: 13.5, lineHeight: 1.4 }}>{editAssistNote}</div>
       )}
-      {editError && <div style={{ color: '#ffd2cc', fontSize: 17.5 }}>{editError}</div>}
+      {editError && <div style={{ color: '#ffd2cc', fontSize: 14 }}>{editError}</div>}
       <div className="inline-edit-actions">
         <button
           type="button"
           disabled={editAssisting || editSaving}
           className="btn-secondary"
-          style={{ padding: '8px 12px', fontSize: 17.5 }}
+          style={{ padding: '8px 12px', fontSize: 14 }}
           onClick={() => handleAiFillInline('missing')}
         >
           {editAssisting ? (
@@ -2140,7 +2140,7 @@ export default function TrustExperience({
           type="button"
           disabled={editAssisting || editSaving}
           className="btn-expand"
-          style={{ padding: '8px 12px', fontSize: 17.5 }}
+          style={{ padding: '8px 12px', fontSize: 14 }}
           onClick={() => handleAiFillInline('polish')}
         >
           {editAssisting ? (
@@ -2647,13 +2647,13 @@ export default function TrustExperience({
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: 19, opacity: 0.9, marginTop: 4 }}>
+                <div style={{ fontSize: 15, opacity: 0.9, marginTop: 4 }}>
                   {placeholderItems.length > 0
                     ? `${placeholderItems.length} placeholder items still need real data — click any item below to jump & resolve:`
                     : 'All initial placeholder items have been replaced with real trust data.'}
                 </div>
                 {syncNotice && (
-                  <div style={{ fontSize: 17.5, color: 'var(--gold-200)', marginTop: 4 }}>{syncNotice}</div>
+                  <div style={{ fontSize: 14, color: 'var(--gold-200)', marginTop: 4 }}>{syncNotice}</div>
                 )}
               </div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -2756,7 +2756,7 @@ export default function TrustExperience({
                             <button
                               type="button"
                               className="btn-expand"
-                              style={{ padding: '4px 10px', fontSize: 16.5 }}
+                              style={{ padding: '4px 10px', fontSize: 13.5 }}
                               onClick={() => handleTogglePostSpotlight(post)}
                             >
                               Unpin
@@ -2766,7 +2766,7 @@ export default function TrustExperience({
                       </div>
                       <h2 className="swipe-title">{lang === 'kn' ? post.title_kn : post.title_en}</h2>
                       <p className="swipe-desc">{lang === 'kn' ? post.caption_kn : post.caption_en}</p>
-                      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 17.5, color: 'var(--gold-200)', fontWeight: 600 }}>
+                      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 14, color: 'var(--gold-200)', fontWeight: 600 }}>
                         <span>{post.location || 'Bengaluru'}</span>
                         <span>·</span>
                         <span>{String(post.event_date || '').slice(0, 10)}</span>
@@ -2854,7 +2854,7 @@ export default function TrustExperience({
 
             {isTrusteeMode && editingTarget?.kind === 'hero' && (
               <form className="inline-edit-panel" onSubmit={saveInlineEdit}>
-                <strong style={{ fontSize: 19 }}>Update Hero &amp; Trust Contact Settings</strong>
+                <strong style={{ fontSize: 15 }}>Update Hero &amp; Trust Contact Settings</strong>
                 {renderInputLangBar(() => handleAiFillInline(), editAssisting || editSaving)}
                 <div className="inline-edit-grid">
                   {inputLang !== 'kn' && (
@@ -2950,7 +2950,7 @@ export default function TrustExperience({
                           <button
                             type="button"
                             className="btn-card-edit btn-card-edit--dark"
-                            style={{ padding: '2px 7px', fontSize: 15 }}
+                            style={{ padding: '2px 7px', fontSize: 13 }}
                             onClick={() => handleResyncStat(st.id)}
                           >
                             Re-Sync ({liveSyncedVal})
@@ -3016,7 +3016,7 @@ export default function TrustExperience({
                             type="button"
                             disabled={editSaving}
                             className="btn-nav-donate"
-                            style={{ padding: '7px 11px', fontSize: 16.5 }}
+                            style={{ padding: '7px 11px', fontSize: 13.5 }}
                             onClick={() => persistStatWithMode(st.id, editDraft, true)}
                           >
                             Allow &amp; Do Not Sync
@@ -3024,7 +3024,7 @@ export default function TrustExperience({
                           <button
                             type="button"
                             className="btn-expand"
-                            style={{ padding: '7px 11px', fontSize: 16.5 }}
+                            style={{ padding: '7px 11px', fontSize: 13.5 }}
                             onClick={() => {
                               setStatOverrideAlert(null);
                               setEditDraft((prev) => ({ ...prev, value_text: activeAlert.syncedVal }));
@@ -3099,7 +3099,7 @@ export default function TrustExperience({
 
             {isTrusteeMode && showNewCatForm && (
               <form className="inline-edit-panel" style={{ marginBottom: 18 }} onSubmit={handleCreateCategory}>
-                <strong style={{ fontSize: 20.5 }}>
+                <strong style={{ fontSize: 16 }}>
                   {lang === 'kn' ? 'ಹೊಸ ಚಟುವಟಿಕೆ ವಿಭಾಗ ರಚಿಸಿ' : 'Create New Activity Category'}
                 </strong>
                 {renderInputLangBar(handleAiFillNewCategory, catBusy)}
@@ -3126,14 +3126,14 @@ export default function TrustExperience({
                   )}
                 </div>
                 {catError && (
-                  <div style={{ color: '#b91c1c', fontWeight: 600, fontSize: 16.5, marginTop: 8 }}>{catError}</div>
+                  <div style={{ color: '#b91c1c', fontWeight: 600, fontSize: 13.5, marginTop: 8 }}>{catError}</div>
                 )}
                 <div className="inline-edit-actions">
                   <button
                     type="button"
                     disabled={catBusy || (!newCatEn.trim() && !newCatKn.trim())}
                     className="btn-secondary"
-                    style={{ padding: '8px 12px', fontSize: 17.5 }}
+                    style={{ padding: '8px 12px', fontSize: 14 }}
                     onClick={handleAiFillNewCategory}
                   >
                     {catBusy ? (
@@ -3196,7 +3196,7 @@ export default function TrustExperience({
                                 <button
                                   type="button"
                                   className="btn-nav-donate"
-                                  style={{ padding: '7px 12px', fontSize: 17.5 }}
+                                  style={{ padding: '7px 12px', fontSize: 14 }}
                                   onClick={() => openQuickAddForCategory(cat.id)}
                                 >
                                   {lang === 'kn' ? '+ ಫೋಟೋ / ವೀಡಿಯೊ' : '+ Add Photo / Video'}
@@ -3350,7 +3350,7 @@ export default function TrustExperience({
                                 borderRadius: 14,
                                 background: 'rgba(255,255,255,0.08)',
                                 color: 'var(--green-100)',
-                                fontSize: 19.5
+                                fontSize: 15.5
                               }}
                             >
                               {isTrusteeMode
@@ -3389,7 +3389,7 @@ export default function TrustExperience({
                                         </>
                                       )}
                                     </div>
-                                    <strong style={{ fontSize: 19.5, color: 'var(--green-950)' }}>
+                                    <strong style={{ fontSize: 15.5, color: 'var(--green-950)' }}>
                                       {lang === 'kn' ? post.title_kn : post.title_en}
                                     </strong>
                                     <p className="post-caption">
@@ -3620,7 +3620,7 @@ export default function TrustExperience({
 
             {isTrusteeMode && showNewDiaryForm && (
               <form className="inline-edit-panel" style={{ marginBottom: 18 }} onSubmit={handleCreateDiary}>
-                <strong style={{ fontSize: 20.5 }}>Write Trust Diary Entry (Type in one language — AI culturally translates)</strong>
+                <strong style={{ fontSize: 16 }}>Write Trust Diary Entry (Type in one language — AI culturally translates)</strong>
                 {renderInputLangBar(handleAiFillNewDiary, diaryBusy)}
                 <div className="inline-edit-grid">
                   {inputLang !== 'kn' && (
@@ -3701,7 +3701,7 @@ export default function TrustExperience({
                     type="button"
                     disabled={diaryBusy}
                     className="btn-secondary"
-                    style={{ padding: '8px 12px', fontSize: 17.5 }}
+                    style={{ padding: '8px 12px', fontSize: 14 }}
                     onClick={handleAiFillNewDiary}
                   >
                     {diaryBusy ? (
@@ -3742,7 +3742,7 @@ export default function TrustExperience({
                     key={entry.id}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                      <span style={{ fontSize: 17.5, fontWeight: 700, color: 'var(--gold-700)' }}>
+                      <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--gold-700)' }}>
                         {entry.entry_date}
                       </span>
                       {isTrusteeMode && (
@@ -3756,14 +3756,14 @@ export default function TrustExperience({
                         </button>
                       )}
                     </div>
-                    <h3 style={{ fontSize: 24.5, color: 'var(--green-950)' }}>
+                    <h3 style={{ fontSize: 19, color: 'var(--green-950)' }}>
                       {lang === 'kn' ? entry.title_kn : entry.title_en}
                     </h3>
-                    <p style={{ fontSize: 19.5, lineHeight: 1.65, color: 'var(--ink-700)' }}>
+                    <p style={{ fontSize: 15.5, lineHeight: 1.65, color: 'var(--ink-700)' }}>
                       {lang === 'kn' ? entry.excerpt_kn : entry.excerpt_en}
                     </p>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: 6 }}>
-                      <span style={{ fontSize: 16.5, color: 'var(--ink-500)', fontWeight: 600 }}>
+                      <span style={{ fontSize: 13.5, color: 'var(--ink-500)', fontWeight: 600 }}>
                         {entry.read_minutes || 3} min read
                       </span>
                       <button
@@ -3858,10 +3858,10 @@ export default function TrustExperience({
           {/* SEVA & CONTACT SECTION (Payments deferred for later implementation) */}
           <section className="donate-banner" id="contact" data-reveal="donate">
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
-              <h2 style={{ fontSize: 37.5, fontWeight: 800, margin: 0, lineHeight: 1.2 }}>
+              <h2 style={{ fontSize: 28, fontWeight: 800, margin: 0, lineHeight: 1.2 }}>
                 {lang === 'kn' ? 'ಒಂದು ಚಿಕ್ಕ ನೆರವು, ಒಂದು ಹೊಸ ಭರವಸೆ' : 'Support Our Daily Mission'}
               </h2>
-              <p style={{ fontSize: 20, lineHeight: 1.68, color: 'var(--green-200)', margin: 0 }}>
+              <p style={{ fontSize: 15.5, lineHeight: 1.68, color: 'var(--green-200)', margin: 0 }}>
                 {lang === 'kn'
                   ? 'ಅನ್ನದಾನ, ವಿದ್ಯಾದಾನ ಮತ್ತು ಗ್ರಾಮೀಣ ಆರೋಗ್ಯ ಶಿಬಿರಗಳಲ್ಲಿ ನಮ್ಮೊಂದಿಗೆ ಕೈಜೋಡಿಸಿ ಅಥವಾ ಸ್ವಯಂಸೇವಕರಾಗಿ ಸೇವೆ ಸಲ್ಲಿಸಿ.'
                   : 'Connect with Shree Paanchajanya Charitable Trust to volunteer, coordinate community food drives, or support local education & healthcare camps.'}
@@ -3881,13 +3881,13 @@ export default function TrustExperience({
               }}
             >
               <div>
-                <strong style={{ color: 'var(--gold-200)', fontSize: 21, display: 'block', marginBottom: 10 }}>
+                <strong style={{ color: 'var(--gold-200)', fontSize: 17, display: 'block', marginBottom: 10 }}>
                   {lang === 'kn' ? 'ಟ್ರಸ್ಟ್ ಸಂಪರ್ಕ ವಿವರಗಳು' : 'Trust Office & Contact'}
                 </strong>
-                <div style={{ fontSize: 18.5, lineHeight: 1.65, color: 'var(--cream-50)', marginBottom: 6 }}>
+                <div style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--cream-50)', marginBottom: 6 }}>
                   {data.settings.trust_address}
                 </div>
-                <div style={{ fontSize: 19.5, fontWeight: 700, color: 'var(--gold-200)' }}>
+                <div style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--gold-200)' }}>
                   {data.settings.trust_phone}
                 </div>
               </div>
@@ -3917,7 +3917,7 @@ export default function TrustExperience({
             <strong>
               {lang === 'kn' ? 'ಶ್ರೀ ಪಾಂಚಜನ್ಯ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್ (ರಿ)' : 'Shree Paanchajanya Charitable Trust (R)'}
             </strong>
-            <div style={{ fontSize: 17.5 }}>
+            <div style={{ fontSize: 14 }}>
               {data.settings.trust_address} · {data.settings.trust_phone}
             </div>
           </div>
@@ -3944,7 +3944,7 @@ export default function TrustExperience({
         <div className="login-cream-overlay">
           <form className="login-green-card" onSubmit={handleTrusteeLogin}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
-              <h2 style={{ fontSize: 29, fontWeight: 800 }}>Trustee Login</h2>
+              <h2 style={{ fontSize: 22, fontWeight: 800 }}>Trustee Login</h2>
               <button
                 type="button"
                 onClick={() => setShowLogin(false)}
@@ -3962,7 +3962,7 @@ export default function TrustExperience({
             </div>
 
             <div style={{ marginBottom: 14 }}>
-              <label style={{ fontSize: 18, fontWeight: 600 }}>Trustee Phone Number</label>
+              <label style={{ fontSize: 14.5, fontWeight: 600 }}>Trustee Phone Number</label>
               <input
                 type="tel"
                 inputMode="tel"
@@ -3975,7 +3975,7 @@ export default function TrustExperience({
             </div>
 
             <div style={{ marginBottom: 18 }}>
-              <label style={{ fontSize: 18, fontWeight: 600 }}>Password</label>
+              <label style={{ fontSize: 14.5, fontWeight: 600 }}>Password</label>
               <input
                 type="password"
                 required
@@ -3986,7 +3986,7 @@ export default function TrustExperience({
             </div>
 
             {loginError && (
-              <div style={{ color: '#ffd2cc', fontSize: 18, marginBottom: 12 }}>{loginError}</div>
+              <div style={{ color: '#ffd2cc', fontSize: 14.5, marginBottom: 12 }}>{loginError}</div>
             )}
 
             <button
@@ -4013,7 +4013,7 @@ export default function TrustExperience({
         <div className="login-cream-overlay" style={{ zIndex: 1200 }}>
           <form className="login-green-card" onSubmit={handleChangePassword}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, gap: 10 }}>
-              <h3 style={{ fontSize: 25 }}>
+              <h3 style={{ fontSize: 20 }}>
                 {forcePasswordChange ? 'Set Your Personal Password' : 'Change Trustee Password'}
               </h3>
               {!forcePasswordChange ? (
@@ -4055,7 +4055,7 @@ export default function TrustExperience({
                 border: '1px solid rgba(255,255,255,0.2)',
                 borderRadius: 10,
                 padding: '10px 12px',
-                fontSize: 16.5,
+                fontSize: 13.5,
                 marginBottom: 14,
                 lineHeight: 1.4
               }}
@@ -4066,7 +4066,7 @@ export default function TrustExperience({
             </div>
 
             <div style={{ marginBottom: 12 }}>
-              <label style={{ fontSize: 17.5, fontWeight: 600 }}>
+              <label style={{ fontSize: 14, fontWeight: 600 }}>
                 {forcePasswordChange ? 'Current / Shared Primary Password' : 'Current Password'}
               </label>
               <input
@@ -4080,7 +4080,7 @@ export default function TrustExperience({
             </div>
 
             <div style={{ marginBottom: 12 }}>
-              <label style={{ fontSize: 17.5, fontWeight: 600 }}>New Personal Password</label>
+              <label style={{ fontSize: 14, fontWeight: 600 }}>New Personal Password</label>
               <input
                 type="password"
                 required
@@ -4093,7 +4093,7 @@ export default function TrustExperience({
             </div>
 
             <div style={{ marginBottom: 16 }}>
-              <label style={{ fontSize: 17.5, fontWeight: 600 }}>Confirm New Password</label>
+              <label style={{ fontSize: 14, fontWeight: 600 }}>Confirm New Password</label>
               <input
                 type="password"
                 required
@@ -4106,7 +4106,7 @@ export default function TrustExperience({
             </div>
 
             {pwError && (
-              <div style={{ color: '#ffd2cc', fontSize: 17.5, marginBottom: 12 }}>{pwError}</div>
+              <div style={{ color: '#ffd2cc', fontSize: 14, marginBottom: 12 }}>{pwError}</div>
             )}
 
             <button
@@ -4133,7 +4133,7 @@ export default function TrustExperience({
         <div className="login-cream-overlay" style={{ background: 'rgba(9, 61, 44, 0.56)', backdropFilter: 'blur(8px)' }}>
           <div className="login-green-card" style={{ maxWidth: 540 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-              <h3 style={{ fontSize: 26 }}>New Photo / Video Post (AI Agent)</h3>
+              <h3 style={{ fontSize: 21 }}>New Photo / Video Post (AI Agent)</h3>
               <button
                 onClick={() => setShowComposer(false)}
                 style={{ background: 'rgba(255,255,255,0.15)', border: 'none', color: '#fff', padding: '5px 10px', borderRadius: 8, cursor: 'pointer' }}
@@ -4182,11 +4182,11 @@ export default function TrustExperience({
             </button>
 
             {agentError && (
-              <div style={{ color: '#ffd2cc', fontSize: 16.5, marginBottom: 10 }}>{agentError}</div>
+              <div style={{ color: '#ffd2cc', fontSize: 13.5, marginBottom: 10 }}>{agentError}</div>
             )}
 
             {agentRec && (
-              <div style={{ background: 'rgba(255,255,255,0.12)', padding: 14, borderRadius: 12, fontSize: 18, marginBottom: 12 }}>
+              <div style={{ background: 'rgba(255,255,255,0.12)', padding: 14, borderRadius: 12, fontSize: 14.5, marginBottom: 12 }}>
                 <label className="inline-field" style={{ marginBottom: 8 }}>
                   <strong>Category:</strong>
                   <select
@@ -4220,7 +4220,7 @@ export default function TrustExperience({
                 <div><strong>Title (KN):</strong> {agentRec.title_kn}</div>
                 <div><strong>Top Swipe Marquee:</strong> 10 days</div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8, alignItems: 'center' }}>
-                  <span style={{ fontSize: 14.5, color: 'var(--gold-200)', fontWeight: 700 }}>Broadcast to:</span>
+                  <span style={{ fontSize: 12.5, color: 'var(--gold-200)', fontWeight: 700 }}>Broadcast to:</span>
                   {(
                     [
                       ['wa', 'WhatsApp'],
@@ -4230,7 +4230,7 @@ export default function TrustExperience({
                       ['yt', 'YouTube']
                     ] as const
                   ).map(([code, label]) => (
-                    <label key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 14.5, cursor: 'pointer' }}>
+                    <label key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12.5, cursor: 'pointer' }}>
                       <input
                         type="checkbox"
                         checked={socialPlatforms.includes(code)}
@@ -4281,7 +4281,7 @@ export default function TrustExperience({
               </button>
             </div>
             {serviceHealth && (
-              <div style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 12, padding: 12, marginBottom: 14, display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: 14.5 }}>
+              <div style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 12, padding: 12, marginBottom: 14, display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: 12.5 }}>
                 <span className="sync-pill sync-pill--live">Gemini AI: {serviceHealth.geminiAi ? 'Connected' : 'Fallback'}</span>
                 <span className={`sync-pill ${serviceHealth.databaseSupabase ? 'sync-pill--live' : 'sync-pill--override'}`}>
                   DB: {serviceHealth.databaseSupabase ? 'Supabase Live' : 'Local Preview'}
@@ -4304,19 +4304,19 @@ export default function TrustExperience({
             )}
             <h4 style={{ color: 'var(--gold-200)', marginBottom: 8 }}>Recent Audit Logs ({auditLogs.length})</h4>
             {auditLogs.map((log) => (
-              <div key={log.id} style={{ fontSize: 17.5, padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
+              <div key={log.id} style={{ fontSize: 14, padding: '8px 0', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
                 <strong>{log.actor_email}</strong> · {log.action} · {log.summary}
               </div>
             ))}
             <h4 style={{ color: 'var(--gold-200)', margin: '16px 0 8px' }}>Manual Donations ({donations.length})</h4>
             {donations.length === 0 ? (
-              <div style={{ fontSize: 18, opacity: 0.85 }}>No donation submissions recorded yet.</div>
+              <div style={{ fontSize: 14.5, opacity: 0.85 }}>No donation submissions recorded yet.</div>
             ) : (
               donations.map((d) => (
                 <div
                   key={d.id}
                   style={{
-                    fontSize: 17.5,
+                    fontSize: 14,
                     padding: '10px 0',
                     borderBottom: '1px solid rgba(255,255,255,0.12)',
                     display: 'flex',
@@ -4339,7 +4339,7 @@ export default function TrustExperience({
                       <button
                         type="button"
                         className="btn-nav-donate"
-                        style={{ padding: '5px 10px', fontSize: 16.5 }}
+                        style={{ padding: '5px 10px', fontSize: 13.5 }}
                         onClick={() => handleVerifyDonation(d.id)}
                       >
                         Verify &amp; Issue 80G
@@ -4348,7 +4348,7 @@ export default function TrustExperience({
                     <button
                       type="button"
                       className="btn-expand"
-                      style={{ padding: '5px 10px', fontSize: 16.5 }}
+                      style={{ padding: '5px 10px', fontSize: 13.5 }}
                       onClick={() => setActiveReceipt(d)}
                     >
                       View 80G Receipt
@@ -4356,7 +4356,7 @@ export default function TrustExperience({
                     <button
                       type="button"
                       className="btn-expand"
-                      style={{ padding: '5px 10px', fontSize: 16.5 }}
+                      style={{ padding: '5px 10px', fontSize: 13.5 }}
                       onClick={() => {
                         setShowAuditModal(false);
                         openDocWithPreset(
@@ -4380,7 +4380,7 @@ export default function TrustExperience({
         <div className="login-cream-overlay" style={{ background: 'rgba(9, 61, 44, 0.58)', backdropFilter: 'blur(8px)' }}>
           <div className="login-green-card" style={{ maxWidth: 640, maxHeight: '86vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <span style={{ fontSize: 17.5, fontWeight: 700, color: 'var(--gold-200)' }}>
+              <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--gold-200)' }}>
                 {activeDiary.entry_date} · {activeDiary.read_minutes || 3} min read
               </span>
               <button
@@ -4391,10 +4391,10 @@ export default function TrustExperience({
                 Close
               </button>
             </div>
-            <h3 style={{ fontSize: 30.5, marginBottom: 12, color: '#fff' }}>
+            <h3 style={{ fontSize: 22, marginBottom: 12, color: '#fff' }}>
               {lang === 'kn' ? activeDiary.title_kn : activeDiary.title_en}
             </h3>
-            <p style={{ fontSize: 21, lineHeight: 1.8, color: 'var(--green-100)', whiteSpace: 'pre-wrap' }}>
+            <p style={{ fontSize: 17, lineHeight: 1.8, color: 'var(--green-100)', whiteSpace: 'pre-wrap' }}>
               {lang === 'kn' ? activeDiary.body_kn : activeDiary.body_en}
             </p>
           </div>
@@ -4406,7 +4406,7 @@ export default function TrustExperience({
         <div className="login-cream-overlay" style={{ background: 'rgba(9, 61, 44, 0.62)', backdropFilter: 'blur(8px)' }}>
           <div className="login-green-card" style={{ maxWidth: 740, maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-              <h3 style={{ fontSize: 26 }}>
+              <h3 style={{ fontSize: 21 }}>
                 {lang === 'kn' ? 'AI ಅಧಿಕೃತ ದಾಖಲೆ ಮತ್ತು ವರದಿ ರಚನೆ' : 'AI Trust Document & Report Studio'}
               </h3>
               <button
@@ -4453,7 +4453,7 @@ export default function TrustExperience({
                 <button
                   type="button"
                   className="btn-secondary"
-                  style={{ padding: '8px 12px', fontSize: 17.5 }}
+                  style={{ padding: '8px 12px', fontSize: 14 }}
                   onClick={() => {
                     const p = data.posts[0];
                     if (p) {
@@ -4478,8 +4478,8 @@ export default function TrustExperience({
 
             {docContent && (
               <div style={{ marginTop: 14 }}>
-                <div className="printable-doc-area" style={{ background: '#fffdf7', color: '#093d2c', padding: 18, borderRadius: 12, fontSize: 19, lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>
-                  {docTitle && <strong style={{ display: 'block', fontSize: 22, marginBottom: 8 }}>{docTitle}</strong>}
+                <div className="printable-doc-area" style={{ background: '#fffdf7', color: '#093d2c', padding: 18, borderRadius: 12, fontSize: 15, lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>
+                  {docTitle && <strong style={{ display: 'block', fontSize: 17, marginBottom: 8 }}>{docTitle}</strong>}
                   {docContent}
                 </div>
                 <div className="inline-edit-actions" style={{ marginTop: 10 }}>
@@ -4512,7 +4512,7 @@ export default function TrustExperience({
             onSubmit={handleQuickPublish}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h3 style={{ fontSize: 26 }}>
+              <h3 style={{ fontSize: 21 }}>
                 {lang === 'kn' ? 'ಹೊಸ ಫೋಟೋ / ವೀಡಿಯೊ ಸೇರಿಸಿ' : 'Add Photo or Video Activity'}
               </h3>
               <button
@@ -4543,12 +4543,12 @@ export default function TrustExperience({
             </label>
 
             <label className="dropzone-box">
-              <strong style={{ fontSize: 19 }}>
+              <strong style={{ fontSize: 15 }}>
                 {quickMediaFile
                   ? `Selected: ${quickMediaFile.name}`
                   : '2. Tap here to choose a Photo or Video'}
               </strong>
-              <span style={{ fontSize: 16.5, color: 'var(--green-200)' }}>
+              <span style={{ fontSize: 13.5, color: 'var(--green-200)' }}>
                 Supports JPG, PNG, MP4 from phone or computer
               </span>
               <input
@@ -4647,7 +4647,7 @@ export default function TrustExperience({
                 display: 'flex',
                 alignItems: 'center',
                 gap: 8,
-                fontSize: 18,
+                fontSize: 14.5,
                 marginBottom: 10,
                 cursor: 'pointer'
               }}
@@ -4662,7 +4662,7 @@ export default function TrustExperience({
             </label>
 
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 14, alignItems: 'center' }}>
-              <span style={{ fontSize: 15, color: 'var(--gold-200)', fontWeight: 700 }}>Auto-Broadcast:</span>
+              <span style={{ fontSize: 13, color: 'var(--gold-200)', fontWeight: 700 }}>Auto-Broadcast:</span>
               {(
                 [
                   ['wa', 'WhatsApp'],
@@ -4672,7 +4672,7 @@ export default function TrustExperience({
                   ['yt', 'YouTube']
                 ] as const
               ).map(([code, label]) => (
-                <label key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 15, cursor: 'pointer' }}>
+                <label key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 13, cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={socialPlatforms.includes(code)}
@@ -4688,7 +4688,7 @@ export default function TrustExperience({
               ))}
             </div>
 
-            {quickError && <div style={{ color: '#ffd2cc', fontSize: 17.5, marginBottom: 10 }}>{quickError}</div>}
+            {quickError && <div style={{ color: '#ffd2cc', fontSize: 14, marginBottom: 10 }}>{quickError}</div>}
 
             <div className="inline-edit-actions">
               <button
@@ -4745,7 +4745,7 @@ export default function TrustExperience({
             <div className="excel-window" role="dialog" aria-label="Confidential Trustee Activity Expense Sheet">
               <div className="excel-titlebar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-                  <h3 style={{ fontSize: 24.5, fontWeight: 800 }}>
+                  <h3 style={{ fontSize: 19, fontWeight: 800 }}>
                     {lang === 'kn' ? 'ಟ್ರಸ್ಟ್ ಚಟುವಟಿಕೆ ಮತ್ತು ಖರ್ಚು ಪಟ್ಟಿ (Excel)' : 'Confidential Activity & Spending Sheet'}
                   </h3>
                   <span className="confidential-badge">
@@ -4765,10 +4765,10 @@ export default function TrustExperience({
               <div className="excel-summary-bar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
                   <div>
-                    <span style={{ fontSize: 16, color: '#52685d', fontWeight: 700, display: 'block' }}>
+                    <span style={{ fontSize: 13, color: '#52685d', fontWeight: 700, display: 'block' }}>
                       TOTAL SPENT (ALL ACTIVITIES)
                     </span>
-                    <strong style={{ fontSize: 29, color: 'var(--green-950)' }}>
+                    <strong style={{ fontSize: 22, color: 'var(--green-950)' }}>
                       Rs. {grandTotal.toLocaleString('en-IN')}
                     </strong>
                   </div>
@@ -4793,7 +4793,7 @@ export default function TrustExperience({
                   </div>
                 </div>
                 {expenseStatusMsg && (
-                  <span style={{ fontSize: 17.5, fontWeight: 700, color: 'var(--green-700)' }}>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--green-700)' }}>
                     {expenseStatusMsg}
                   </span>
                 )}
@@ -4815,7 +4815,7 @@ export default function TrustExperience({
                     type="submit"
                     disabled={expenseAiBusy || !expenseAiNote.trim()}
                     className="btn-primary"
-                    style={{ padding: '7px 14px', fontSize: 18 }}
+                    style={{ padding: '7px 14px', fontSize: 14.5 }}
                   >
                     {expenseAiBusy ? (
                       <>
@@ -4830,7 +4830,7 @@ export default function TrustExperience({
                     type="button"
                     disabled={expenseAiBusy}
                     className="btn-secondary"
-                    style={{ padding: '7px 12px', fontSize: 18, borderColor: '#c2ccc6' }}
+                    style={{ padding: '7px 12px', fontSize: 14.5, borderColor: '#c2ccc6' }}
                     onClick={handleExpenseAiInsights}
                   >
                     AI Spending Insights
@@ -4844,7 +4844,7 @@ export default function TrustExperience({
                       border: '1px solid rgba(9, 61, 44, 0.25)',
                       borderRadius: 9,
                       padding: '8px 12px',
-                      fontSize: 18,
+                      fontSize: 14.5,
                       color: '#093d2c',
                       display: 'flex',
                       justifyContent: 'space-between',
@@ -4866,7 +4866,7 @@ export default function TrustExperience({
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
                   <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                    <button type="button" className="btn-nav-donate" style={{ padding: '7px 14px', fontSize: 18 }} onClick={addExpenseRow}>
+                    <button type="button" className="btn-nav-donate" style={{ padding: '7px 14px', fontSize: 14.5 }} onClick={addExpenseRow}>
                       + Add Blank Row
                     </button>
                     <input
@@ -4888,7 +4888,7 @@ export default function TrustExperience({
                       ))}
                     </select>
                   </div>
-                  <button type="button" className="btn-primary" style={{ padding: '8px 14px', fontSize: 18 }} onClick={exportExpensesCsv}>
+                  <button type="button" className="btn-primary" style={{ padding: '8px 14px', fontSize: 14.5 }} onClick={exportExpensesCsv}>
                     Download Excel (.csv)
                   </button>
                 </div>
@@ -5025,7 +5025,7 @@ export default function TrustExperience({
                                   <button
                                     type="button"
                                     className="btn-danger-soft btn-danger-soft--light"
-                                    style={{ padding: '4px 7px', fontSize: 16 }}
+                                    style={{ padding: '4px 7px', fontSize: 13 }}
                                     onClick={() => deleteExpenseRow(row.id)}
                                   >
                                     Yes
@@ -5033,7 +5033,7 @@ export default function TrustExperience({
                                   <button
                                     type="button"
                                     className="btn-card-edit"
-                                    style={{ padding: '4px 7px', fontSize: 16 }}
+                                    style={{ padding: '4px 7px', fontSize: 13 }}
                                     onClick={() => setConfirmDeleteExpenseId(null)}
                                   >
                                     No
@@ -5043,7 +5043,7 @@ export default function TrustExperience({
                                 <button
                                   type="button"
                                   className="btn-danger-soft btn-danger-soft--light"
-                                  style={{ padding: '4px 9px', fontSize: 16 }}
+                                  style={{ padding: '4px 9px', fontSize: 13 }}
                                   onClick={() => setConfirmDeleteExpenseId(row.id)}
                                 >
                                   Delete
@@ -5062,7 +5062,7 @@ export default function TrustExperience({
                         <td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
                           Rs. {filteredTotal.toLocaleString('en-IN')}
                         </td>
-                        <td colSpan={2} style={{ fontSize: 16.5, fontWeight: 600, color: '#4d6156' }}>
+                        <td colSpan={2} style={{ fontSize: 13.5, fontWeight: 600, color: '#4d6156' }}>
                           Click any cell to edit · Auto-saves on leaving cell
                         </td>
                       </tr>
@@ -5083,10 +5083,10 @@ export default function TrustExperience({
               <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
                 <img src="/images/logo.png" alt="" style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'contain' }} />
                 <div>
-                  <strong style={{ display: 'block', fontSize: 20.5, color: 'var(--cream-50)' }}>
+                  <strong style={{ display: 'block', fontSize: 16, color: 'var(--cream-50)' }}>
                     {lang === 'kn' ? 'ಟ್ರಸ್ಟ್ ಸಹಾಯ ಚಾಟ್' : 'Trust Seva Assistant'}
                   </strong>
-                  <span style={{ fontSize: 16, color: 'var(--green-200)' }}>
+                  <span style={{ fontSize: 13, color: 'var(--green-200)' }}>
                     {lang === 'kn' ? 'ಸೇವಾ ಚಟುವಟಿಕೆಗಳು ಮತ್ತು ಮಾಹಿತಿ' : 'Trust Activities & Volunteer Info'}
                   </span>
                 </div>
@@ -5166,7 +5166,7 @@ export default function TrustExperience({
         <div className="login-cream-overlay" style={{ background: 'rgba(4, 36, 25, 0.62)', backdropFilter: 'blur(8px)' }}>
           <div className="login-green-card" style={{ maxWidth: 620 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-              <h3 style={{ fontSize: 20 }}>Official Donation &amp; 80G Receipt</h3>
+              <h3 style={{ fontSize: 15.5 }}>Official Donation &amp; 80G Receipt</h3>
               <button
                 type="button"
                 onClick={() => setActiveReceipt(null)}
@@ -5183,14 +5183,14 @@ export default function TrustExperience({
                 padding: 22,
                 borderRadius: 14,
                 border: '1.5px solid #dfb448',
-                fontSize: 16,
+                fontSize: 13,
                 lineHeight: 1.65
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1.5px solid #e5d8b8', paddingBottom: 10, marginBottom: 12 }}>
                 <div>
-                  <strong style={{ display: 'block', fontSize: 19 }}>Shree Paanchajanya Charitable Trust (R)</strong>
-                  <span style={{ fontSize: 14, color: '#17523e' }}>
+                  <strong style={{ display: 'block', fontSize: 15 }}>Shree Paanchajanya Charitable Trust (R)</strong>
+                  <span style={{ fontSize: 12.5, color: '#17523e' }}>
                     {data.settings.trust_address} · {data.settings.trust_phone}
                   </span>
                 </div>
@@ -5205,7 +5205,7 @@ export default function TrustExperience({
               <div><strong>Amount Contributed:</strong> Rs. {Number(activeReceipt.amount_inr || 0).toLocaleString('en-IN')}/-</div>
               <div><strong>Reference / UTR / Payment ID:</strong> {activeReceipt.utr_reference || 'N/A'}</div>
               {activeReceipt.verified_by && <div><strong>Verified By:</strong> {activeReceipt.verified_by}</div>}
-              <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px dashed #c7b892', fontSize: 13.5, color: '#2b6652' }}>
+              <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px dashed #c7b892', fontSize: 12, color: '#2b6652' }}>
                 Registered under Section 80G &amp; 12A of the Income Tax Act. With heartfelt gratitude for supporting Annadana, Education &amp; Healthcare Seva.
               </div>
             </div>
@@ -5226,7 +5226,7 @@ export default function TrustExperience({
         <div className="login-cream-overlay" style={{ background: 'rgba(4, 36, 25, 0.58)', backdropFilter: 'blur(8px)' }}>
           <div className="login-green-card" style={{ maxWidth: 600 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h3 style={{ fontSize: 20 }}>Published &amp; Ready Across Social Media</h3>
+              <h3 style={{ fontSize: 15.5 }}>Published &amp; Ready Across Social Media</h3>
               <button
                 type="button"
                 onClick={() => setSocialBroadcastResult(null)}
@@ -5235,7 +5235,7 @@ export default function TrustExperience({
                 Close
               </button>
             </div>
-            <div style={{ fontSize: 15.5, color: 'var(--green-100)', marginBottom: 12 }}>
+            <div style={{ fontSize: 13, color: 'var(--green-100)', marginBottom: 12 }}>
               Activity <strong>{socialBroadcastResult.title}</strong> broadcast summary:
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 14 }}>
@@ -5246,7 +5246,7 @@ export default function TrustExperience({
                     background: 'rgba(255,255,255,0.1)',
                     borderRadius: 10,
                     padding: '8px 12px',
-                    fontSize: 14.5,
+                    fontSize: 12.5,
                     display: 'flex',
                     justifyContent: 'space-between',
                     gap: 10
@@ -5258,19 +5258,19 @@ export default function TrustExperience({
               ))}
             </div>
             <div className="inline-edit-actions">
-              <a href={socialBroadcastResult.shareLinks.wa} target="_blank" rel="noreferrer" className="btn-nav-donate" style={{ fontSize: 15, textDecoration: 'none' }}>
+              <a href={socialBroadcastResult.shareLinks.wa} target="_blank" rel="noreferrer" className="btn-nav-donate" style={{ fontSize: 13, textDecoration: 'none' }}>
                 Share to WhatsApp
               </a>
-              <a href={socialBroadcastResult.shareLinks.x} target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: '10px 14px', fontSize: 15, textDecoration: 'none' }}>
+              <a href={socialBroadcastResult.shareLinks.x} target="_blank" rel="noreferrer" className="btn-secondary" style={{ padding: '10px 14px', fontSize: 13, textDecoration: 'none' }}>
                 Post on X
               </a>
-              <a href={socialBroadcastResult.shareLinks.fb} target="_blank" rel="noreferrer" className="btn-expand" style={{ padding: '10px 14px', fontSize: 15, textDecoration: 'none' }}>
+              <a href={socialBroadcastResult.shareLinks.fb} target="_blank" rel="noreferrer" className="btn-expand" style={{ padding: '10px 14px', fontSize: 13, textDecoration: 'none' }}>
                 Share Facebook
               </a>
               <button
                 type="button"
                 className="btn-expand"
-                style={{ padding: '10px 14px', fontSize: 15 }}
+                style={{ padding: '10px 14px', fontSize: 13 }}
                 onClick={() => {
                   navigator.clipboard?.writeText(socialBroadcastResult.shareLinks.igCaption);
                   setIgCopied(true);
