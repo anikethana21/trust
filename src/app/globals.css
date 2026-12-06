@@ -506,8 +506,8 @@ body {
   justify-content: center;
   margin: 0 auto;
   scale: 1;
-  transform: translateY(calc(min(var(--scroll-y, 0), 500) * -0.06px));
-  transition: transform 0.12s linear, scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: none;
+  transition: transform 0.2s ease, scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-crest-stage {
@@ -1894,6 +1894,12 @@ body {
   }
 }
 
+@media (hover: none) {
+  .logo-stage:hover {
+    scale: 1;
+  }
+}
+
 @media (max-width: 960px) {
   .swipe-slide,
   .donate-banner {
@@ -1903,16 +1909,24 @@ body {
   }
   .hero-card {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    padding: 26px 20px;
+    row-gap: 24px;
+    column-gap: 14px;
+    padding: 24px 16px;
   }
   .hero-center-copy {
     grid-column: 1 / -1;
     order: -1;
   }
   .hero-crest-stage {
-    width: min(195px, 40vw);
-    height: min(195px, 40vw);
+    width: 100%;
+    max-width: 170px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+  .president-crest-stage {
+    width: min(240px, 66vw);
+    aspect-ratio: 1 / 1;
+    height: auto;
   }
   .swipe-media {
     height: 240px;
