@@ -1477,6 +1477,7 @@ body {
 
 .mobile-menu-btn {
   display: none;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 38px;
@@ -1916,6 +1917,11 @@ body {
   .swipe-media {
     height: 240px;
     max-height: 240px;
+  }
+  .swipe-content {
+    height: auto;
+    overflow: visible;
+    padding: 20px;
   }
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
