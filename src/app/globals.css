@@ -115,7 +115,14 @@ body {
   align-items: center;
   gap: 14px;
   text-decoration: none;
+  flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
+}
+
+.brand > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .brand-logo {
@@ -186,10 +193,12 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .lang-switch {
   display: inline-flex;
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.10);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 11px;
@@ -206,6 +215,8 @@ body {
   padding: 6px 10px;
   border-radius: 8px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -1497,16 +1508,17 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--cream-50);
   font-family: inherit;
-  font-size: 20.5px;
+  font-size: 15.5px;
   font-weight: 600;
   padding: 10px 14px;
   border-radius: 11px;
   cursor: pointer;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .mobile-menu-btn {
     display: inline-flex;
+    flex-shrink: 0;
   }
 }
 
@@ -1913,7 +1925,7 @@ body {
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .nav-links {
     display: none;
   }
@@ -1921,21 +1933,49 @@ body {
 
 @media (max-width: 720px) {
   .container {
-    padding: 14px 16px 52px;
+    padding: 14px 12px 52px;
   }
   .floating-nav {
-    padding: 10px 16px;
-    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 10px 12px;
+    border-radius: 18px;
+  }
+  .brand {
+    flex: 1 1 100%;
+    gap: 10px;
   }
   .brand-logo {
-    width: 66px;
-    height: 66px;
+    width: 50px;
+    height: 50px;
   }
   .brand-title {
-    font-size: 16.5px;
+    font-size: 15.5px;
+    line-height: 1.25;
   }
   .brand-sub {
     font-size: 12px;
+  }
+  .nav-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .floating-nav .btn-nav-donate {
+    margin-left: auto;
+    padding: 7px 14px;
+    font-size: 13.5px;
+    border-radius: 10px;
+  }
+  .chat-dock {
+    right: 12px;
+    bottom: 12px;
+  }
+  .chat-launcher-btn {
+    padding: 10px 15px;
+    font-size: 14px;
   }
   .category-track.is-expanded,
   .diary-grid {
