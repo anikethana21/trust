@@ -2773,7 +2773,10 @@ export default function TrustExperience({
                         {impactVal > 0 && (
                           <>
                             <span>·</span>
-                            <span>{impactVal.toLocaleString('en-IN')} Reached (Synced to Impact Stats)</span>
+                            <span>
+                              {impactVal.toLocaleString('en-IN')} {lang === 'kn' ? 'ಜನರಿಗೆ ಸೇವೆ' : 'People Reached'}
+                              {isTrusteeMode ? ' (Synced to Stats)' : ''}
+                            </span>
                           </>
                         )}
                       </div>
