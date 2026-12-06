@@ -2980,7 +2980,7 @@ export default function TrustExperience({
             <div className="logo-pedestal">
               <img
                 src="/images/patron-crest.png"
-                alt={lang === 'kn' ? 'ಶ್ರೀ ಪಾಂಚಜನ್ಯ ಟ್ರಸ್ಟ್ ಮಾರ್ಗದರ್ಶಕರು' : 'Shree Paanchajanya Trust Patron'}
+                alt={lang === 'kn' ? 'ರಾಷ್ಟ್ರಕವಿ ಕುವೆಂಪು' : 'Rashtrakavi Kuvempu'}
               />
             </div>
           </div>
