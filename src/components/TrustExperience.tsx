@@ -748,20 +748,20 @@ export default function TrustExperience({
         const nextPosts = [newPost, ...data.posts];
         const nextDiary = agentRec.should_create_diary
           ? [
-              {
-                id: `diary-${Date.now()}`,
-                title_kn: agentRec.title_kn,
-                title_en: agentRec.title_en,
-                excerpt_kn: agentRec.diary_excerpt_kn || agentRec.caption_kn,
-                excerpt_en: agentRec.diary_excerpt_en || agentRec.caption_en,
-                body_kn: agentRec.diary_excerpt_kn || agentRec.caption_kn,
-                body_en: agentRec.diary_excerpt_en || agentRec.caption_en,
-                entry_date: nowIso.slice(0, 10),
-                read_minutes: 3,
-                is_placeholder: false
-              },
-              ...data.diary
-            ]
+            {
+              id: `diary-${Date.now()}`,
+              title_kn: agentRec.title_kn,
+              title_en: agentRec.title_en,
+              excerpt_kn: agentRec.diary_excerpt_kn || agentRec.caption_kn,
+              excerpt_en: agentRec.diary_excerpt_en || agentRec.caption_en,
+              body_kn: agentRec.diary_excerpt_kn || agentRec.caption_kn,
+              body_en: agentRec.diary_excerpt_en || agentRec.caption_en,
+              entry_date: nowIso.slice(0, 10),
+              read_minutes: 3,
+              is_placeholder: false
+            },
+            ...data.diary
+          ]
           : data.diary;
         applyNextData({
           ...data,
@@ -1085,10 +1085,10 @@ export default function TrustExperience({
           ? resolvedMode === 'en_to_kn'
             ? 'AI translated into culturally natural Kannada — previewed below.'
             : resolvedMode === 'kn_to_en'
-            ? 'AI translated into warm Trust English — previewed below.'
-            : resolvedMode === 'polish'
-            ? `AI polished & translated ${generatedKeys.length} field(s) in Kannada & English.`
-            : `AI dynamically filled ${generatedKeys.length} missing field(s): ${generatedKeys.join(', ')}`
+              ? 'AI translated into warm Trust English — previewed below.'
+              : resolvedMode === 'polish'
+                ? `AI polished & translated ${generatedKeys.length} field(s) in Kannada & English.`
+                : `AI dynamically filled ${generatedKeys.length} missing field(s): ${generatedKeys.join(', ')}`
           : 'All fields are already filled.'
       );
     } catch {
@@ -1129,13 +1129,13 @@ export default function TrustExperience({
         stats: data.stats.map((s) =>
           s.id === statId
             ? {
-                ...s,
-                value_text: draft.value_text,
-                label_en: draft.label_en,
-                label_kn: draft.label_kn,
-                is_manual_override: isManualOverride,
-                is_placeholder: false
-              }
+              ...s,
+              value_text: draft.value_text,
+              label_en: draft.label_en,
+              label_kn: draft.label_kn,
+              is_manual_override: isManualOverride,
+              is_placeholder: false
+            }
             : s
         )
       });
@@ -1346,11 +1346,11 @@ export default function TrustExperience({
           categories: data.categories.map((c) =>
             c.id === editingTarget.id
               ? {
-                  ...c,
-                  name_en: String(payload.name_en || c.name_en),
-                  name_kn: String(payload.name_kn || c.name_kn),
-                  is_placeholder: false
-                }
+                ...c,
+                name_en: String(payload.name_en || c.name_en),
+                name_kn: String(payload.name_kn || c.name_kn),
+                is_placeholder: false
+              }
               : c
           )
         });
@@ -1358,19 +1358,19 @@ export default function TrustExperience({
         const nextPosts = data.posts.map((p) =>
           p.id === editingTarget.id
             ? {
-                ...p,
-                category_id: String(payload.category_id || p.category_id),
-                title_en: String(payload.title_en || p.title_en),
-                title_kn: String(payload.title_kn || p.title_kn),
-                caption_en: String(payload.caption_en || p.caption_en),
-                caption_kn: String(payload.caption_kn || p.caption_kn),
-                location: String(payload.location || p.location),
-                impact_count:
-                  payload.impact_count !== undefined ? (payload.impact_count as number | null) : p.impact_count,
-                media_url: String(payload.media_url || p.media_url),
-                media_type: (payload.media_type as 'image' | 'video') || p.media_type,
-                is_placeholder: false
-              }
+              ...p,
+              category_id: String(payload.category_id || p.category_id),
+              title_en: String(payload.title_en || p.title_en),
+              title_kn: String(payload.title_kn || p.title_kn),
+              caption_en: String(payload.caption_en || p.caption_en),
+              caption_kn: String(payload.caption_kn || p.caption_kn),
+              location: String(payload.location || p.location),
+              impact_count:
+                payload.impact_count !== undefined ? (payload.impact_count as number | null) : p.impact_count,
+              media_url: String(payload.media_url || p.media_url),
+              media_type: (payload.media_type as 'image' | 'video') || p.media_type,
+              is_placeholder: false
+            }
             : p
         );
         applyNextData({
@@ -1384,16 +1384,16 @@ export default function TrustExperience({
           diary: data.diary.map((d) =>
             d.id === editingTarget.id
               ? {
-                  ...d,
-                  title_en: completedDraft.title_en,
-                  title_kn: completedDraft.title_kn,
-                  excerpt_en: completedDraft.excerpt_en,
-                  excerpt_kn: completedDraft.excerpt_kn,
-                  body_en: completedDraft.body_en,
-                  body_kn: completedDraft.body_kn,
-                  entry_date: completedDraft.entry_date,
-                  is_placeholder: false
-                }
+                ...d,
+                title_en: completedDraft.title_en,
+                title_kn: completedDraft.title_kn,
+                excerpt_en: completedDraft.excerpt_en,
+                excerpt_kn: completedDraft.excerpt_kn,
+                body_en: completedDraft.body_en,
+                body_kn: completedDraft.body_kn,
+                entry_date: completedDraft.entry_date,
+                is_placeholder: false
+              }
               : d
           )
         });
@@ -2593,13 +2593,13 @@ export default function TrustExperience({
   const placeholderItems: EditableTarget[] = [
     ...(data.settings.is_placeholder
       ? [
-          {
-            kind: 'hero' as const,
-            id: 'main' as const,
-            elementId: 'hero-section',
-            label: lang === 'kn' ? 'ಮುಖಪುಟ ಶೀರ್ಷಿಕೆ ಮತ್ತು ವಿವರಣೆ' : 'Hero Title & Description'
-          }
-        ]
+        {
+          kind: 'hero' as const,
+          id: 'main' as const,
+          elementId: 'hero-section',
+          label: lang === 'kn' ? 'ಮುಖಪುಟ ಶೀರ್ಷಿಕೆ ಮತ್ತು ವಿವರಣೆ' : 'Hero Title & Description'
+        }
+      ]
       : []),
     ...data.stats
       .filter((s) => s.is_placeholder)
@@ -2874,95 +2874,95 @@ export default function TrustExperience({
                   const cat = data.categories.find((c) => c.id === post.category_id);
                   const impactVal = extractPostImpactCount(post);
                   return (
-                  <article className="swipe-slide" key={post.id}>
-                    <div className="swipe-media">
-                      {post.media_type === 'video' ? (
-                        <video src={post.media_url} controls muted playsInline />
-                      ) : (
-                        <img src={post.media_url} alt={post.title_en} />
-                      )}
-                    </div>
-                    <div className="swipe-content">
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                        <span className="swipe-pill">
-                          {cat ? `${lang === 'kn' ? cat.name_kn : cat.name_en} · ` : ''}
-                          {lang === 'kn' ? 'ವಿಶೇಷ ಕಾರ್ಯಕ್ರಮ · 10 ದಿನ' : 'Featured Event · 10-Day Spotlight'}
-                        </span>
-                        {isTrusteeMode && (
-                          <div style={{ display: 'flex', gap: 6 }}>
+                    <article className="swipe-slide" key={post.id}>
+                      <div className="swipe-media">
+                        {post.media_type === 'video' ? (
+                          <video src={post.media_url} controls muted playsInline />
+                        ) : (
+                          <img src={post.media_url} alt={post.title_en} />
+                        )}
+                      </div>
+                      <div className="swipe-content">
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                          <span className="swipe-pill">
+                            {cat ? `${lang === 'kn' ? cat.name_kn : cat.name_en} · ` : ''}
+                            {lang === 'kn' ? 'ವಿಶೇಷ ಕಾರ್ಯಕ್ರಮ · 10 ದಿನ' : 'Featured Event · 10-Day Spotlight'}
+                          </span>
+                          {isTrusteeMode && (
+                            <div style={{ display: 'flex', gap: 6 }}>
+                              <button
+                                type="button"
+                                className="btn-card-edit btn-card-edit--dark"
+                                onClick={() =>
+                                  jumpToAndEdit({
+                                    kind: 'post',
+                                    id: post.id,
+                                    categoryId: post.category_id,
+                                    elementId: `post-${post.id}`,
+                                    label: post.title_en
+                                  })
+                                }
+                              >
+                                {renderEditIcon()}
+                                <span>Edit Event</span>
+                              </button>
+                              <button
+                                type="button"
+                                className="btn-expand"
+                                style={{ padding: '4px 10px', fontSize: 13.5 }}
+                                onClick={() => handleTogglePostSpotlight(post)}
+                              >
+                                Unpin
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        <h2 className="swipe-title">{lang === 'kn' ? post.title_kn : post.title_en}</h2>
+                        <p className="swipe-desc">{lang === 'kn' ? post.caption_kn : post.caption_en}</p>
+                        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 14, color: 'var(--gold-200)', fontWeight: 600 }}>
+                          <span>{post.location || 'Bengaluru'}</span>
+                          <span>·</span>
+                          <span>{String(post.event_date || '').slice(0, 10)}</span>
+                          {impactVal > 0 && (
+                            <>
+                              <span>·</span>
+                              <span>
+                                {impactVal.toLocaleString('en-IN')} {lang === 'kn' ? 'ಜನರಿಗೆ ಸೇವೆ' : 'People Reached'}
+                                {isTrusteeMode ? ' (Synced to Stats)' : ''}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                        <div className="swipe-controls">
+                          <div className="swipe-dots">
+                            {data.featuredPosts.map((_, idx) => (
+                              <button
+                                key={idx}
+                                className={`swipe-dot ${idx === slideIdx ? 'active' : ''}`}
+                                onClick={() => setSlideIdx(idx)}
+                                aria-label={`Slide ${idx + 1}`}
+                              />
+                            ))}
+                          </div>
+                          <div style={{ display: 'flex', gap: 8 }}>
                             <button
-                              type="button"
-                              className="btn-card-edit btn-card-edit--dark"
+                              className="swipe-arrow"
                               onClick={() =>
-                                jumpToAndEdit({
-                                  kind: 'post',
-                                  id: post.id,
-                                  categoryId: post.category_id,
-                                  elementId: `post-${post.id}`,
-                                  label: post.title_en
-                                })
+                                setSlideIdx((slideIdx - 1 + data.featuredPosts.length) % data.featuredPosts.length)
                               }
                             >
-                              {renderEditIcon()}
-                              <span>Edit Event</span>
+                              &lsaquo;
                             </button>
                             <button
-                              type="button"
-                              className="btn-expand"
-                              style={{ padding: '4px 10px', fontSize: 13.5 }}
-                              onClick={() => handleTogglePostSpotlight(post)}
+                              className="swipe-arrow"
+                              onClick={() => setSlideIdx((slideIdx + 1) % data.featuredPosts.length)}
                             >
-                              Unpin
+                              &rsaquo;
                             </button>
                           </div>
-                        )}
-                      </div>
-                      <h2 className="swipe-title">{lang === 'kn' ? post.title_kn : post.title_en}</h2>
-                      <p className="swipe-desc">{lang === 'kn' ? post.caption_kn : post.caption_en}</p>
-                      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: 14, color: 'var(--gold-200)', fontWeight: 600 }}>
-                        <span>{post.location || 'Bengaluru'}</span>
-                        <span>·</span>
-                        <span>{String(post.event_date || '').slice(0, 10)}</span>
-                        {impactVal > 0 && (
-                          <>
-                            <span>·</span>
-                            <span>
-                              {impactVal.toLocaleString('en-IN')} {lang === 'kn' ? 'ಜನರಿಗೆ ಸೇವೆ' : 'People Reached'}
-                              {isTrusteeMode ? ' (Synced to Stats)' : ''}
-                            </span>
-                          </>
-                        )}
-                      </div>
-                      <div className="swipe-controls">
-                        <div className="swipe-dots">
-                          {data.featuredPosts.map((_, idx) => (
-                            <button
-                              key={idx}
-                              className={`swipe-dot ${idx === slideIdx ? 'active' : ''}`}
-                              onClick={() => setSlideIdx(idx)}
-                              aria-label={`Slide ${idx + 1}`}
-                            />
-                          ))}
-                        </div>
-                        <div style={{ display: 'flex', gap: 8 }}>
-                          <button
-                            className="swipe-arrow"
-                            onClick={() =>
-                              setSlideIdx((slideIdx - 1 + data.featuredPosts.length) % data.featuredPosts.length)
-                            }
-                          >
-                            &lsaquo;
-                          </button>
-                          <button
-                            className="swipe-arrow"
-                            onClick={() => setSlideIdx((slideIdx + 1) % data.featuredPosts.length)}
-                          >
-                            &rsaquo;
-                          </button>
                         </div>
                       </div>
-                    </div>
-                  </article>
+                    </article>
                   );
                 })}
               </div>
@@ -2975,8 +2975,18 @@ export default function TrustExperience({
           id="hero-section"
           className={`hero-card editable-anchor ${highlightedId === 'hero-section' ? 'edit-target-pulse' : ''}`}
         >
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+          <div className="logo-stage hero-crest-stage">
+            <img src="/images/chakra.png" alt="" className="hero-chakra-spin" />
+            <div className="logo-pedestal">
+              <img
+                src="/images/patron-crest.png"
+                alt={lang === 'kn' ? 'ಶ್ರೀ ಪಾಂಚಜನ್ಯ ಟ್ರಸ್ಟ್ ಮಾರ್ಗದರ್ಶಕರು' : 'Shree Paanchajanya Trust Patron'}
+              />
+            </div>
+          </div>
+
+          <div className="hero-center-copy">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
               <div className="eyebrow">
                 {lang === 'kn' ? 'ನೋಂದಾಯಿತ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್' : 'Registered Charitable Trust'}
               </div>
@@ -3070,7 +3080,7 @@ export default function TrustExperience({
               </form>
             )}
           </div>
-          <div className="logo-stage">
+          <div className="logo-stage hero-crest-stage">
             <img src="/images/chakra.png" alt="" className="hero-chakra-spin" />
             <div className="logo-pedestal">
               <img src="/images/logo.png" alt="Shree Paanchajanya Logo" />
@@ -3167,7 +3177,7 @@ export default function TrustExperience({
                           <strong>{activeAlert.syncedVal}</strong>. Allowing this manual number will disable dynamic
                           sync for this card so it is never overwritten.
                         </span>
-                <div className="inline-edit-actions">
+                        <div className="inline-edit-actions">
                           <button
                             type="button"
                             disabled={editSaving}
@@ -3219,8 +3229,8 @@ export default function TrustExperience({
                         ? 'ಮುಚ್ಚಿ'
                         : 'Close'
                       : lang === 'kn'
-                      ? '+ ಹೊಸ ವಿಭಾಗ ಸೇರಿಸಿ'
-                      : '+ Add New Activity Group'}
+                        ? '+ ಹೊಸ ವಿಭಾಗ ಸೇರಿಸಿ'
+                        : '+ Add New Activity Group'}
                   </button>
                   <button
                     type="button"
@@ -3332,9 +3342,8 @@ export default function TrustExperience({
                       <div
                         id={catElId}
                         data-reveal="category"
-                        className={`category-block editable-anchor ${isHidden ? 'is-hidden-public' : ''} ${
-                          highlightedId === catElId ? 'edit-target-pulse' : ''
-                        }`}
+                        className={`category-block editable-anchor ${isHidden ? 'is-hidden-public' : ''} ${highlightedId === catElId ? 'edit-target-pulse' : ''
+                          }`}
                       >
                         <div className="category-bar">
                           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -3449,8 +3458,8 @@ export default function TrustExperience({
                                   ? 'ಕುಗ್ಗಿಸಿ'
                                   : 'Collapse'
                                 : lang === 'kn'
-                                ? 'ವಿಸ್ತರಿಸಿ'
-                                : 'Expand'}
+                                  ? 'ವಿಸ್ತರಿಸಿ'
+                                  : 'Expand'}
                             </button>
                           </div>
                         </div>
@@ -3772,8 +3781,8 @@ export default function TrustExperience({
                   {showNewDiaryForm
                     ? 'Close'
                     : lang === 'kn'
-                    ? '+ AI ಮೂಲಕ ದಿನಚರಿ ಬರೆಯಿರಿ'
-                    : '+ Write Diary Entry with AI'}
+                      ? '+ AI ಮೂಲಕ ದಿನಚರಿ ಬರೆಯಿರಿ'
+                      : '+ Write Diary Entry with AI'}
                 </button>
               )}
             </div>
@@ -4042,6 +4051,36 @@ export default function TrustExperience({
                   </article>
                 );
               })}
+            </div>
+          </section>
+
+          {/* FOUNDING PRESIDENT SECTION */}
+          <section id="president" className="president-card" data-reveal="section">
+            <div className="logo-stage president-crest-stage">
+              <img src="/images/chakra.png" alt="" className="hero-chakra-spin" />
+              <div className="logo-pedestal">
+                <img
+                  src="/images/president-crest.png"
+                  alt={
+                    lang === 'kn'
+                      ? 'ಶ್ರೀ ಜನಾರ್ಧನ ಮೂರ್ತಿ ಆರ್. ಜಿ. — ಸಂಸ್ಥಾಪಕ ಅಧ್ಯಕ್ಷರು'
+                      : 'Janardhana Murthy R G — Founding President'
+                  }
+                />
+              </div>
+            </div>
+            <div className="president-copy">
+              <div className="eyebrow">
+                {lang === 'kn' ? 'ಸಂಸ್ಥಾಪಕ ಅಧ್ಯಕ್ಷರು' : 'Founding President'}
+              </div>
+              <h2 className="president-name">
+                {lang === 'kn' ? 'ಶ್ರೀ ಜನಾರ್ಧನ ಮೂರ್ತಿ ಆರ್. ಜಿ.' : 'Janardhana Murthy R G'}
+              </h2>
+              <p className="president-role">
+                {lang === 'kn'
+                  ? 'ಸಂಸ್ಥಾಪಕ ಅಧ್ಯಕ್ಷರು · ಶ್ರೀ ಪಾಂಚಜನ್ಯ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್ (ರಿ)'
+                  : 'Founding President · Shree Paanchajanya Charitable Trust (R)'}
+              </p>
             </div>
           </section>
 
@@ -4481,8 +4520,8 @@ export default function TrustExperience({
                   {serviceHealth.mediaCloudinary
                     ? 'Cloudinary'
                     : serviceHealth.mediaSupabaseStorage
-                    ? 'Supabase Storage'
-                    : 'Local Disk (/uploads)'}
+                      ? 'Supabase Storage'
+                      : 'Local Disk (/uploads)'}
                 </span>
                 <span className="sync-pill sync-pill--live">
                   Payments: {serviceHealth.paymentRazorpay ? 'Razorpay + UPI QR' : 'UPI QR + UTR'}
